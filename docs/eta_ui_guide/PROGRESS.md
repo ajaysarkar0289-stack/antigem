@@ -42,6 +42,12 @@
 
 ## Phase log
 
+### 2026-12-23 · Phase 4 · Command exits in chat
+
+Compared terminal exits and group failure counts in Mangi-11’s pinned [Eta AgentToolActivity](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentToolActivity.kt#L150-L399) (GPLv3). AntiGem keeps the exact exit badge, output preview and full output. Cards use the normal tool icon and an amber badge for intermediate shell exits and standalone no-match checks. The pill counts them separately in its usual secondary text. A later successful step or reply gives context without claiming a retry. Tool errors and unresolved final exits retain the warning.
+
+Source only. Compilation, automated tests and phone review remain pending. Compare live and completed replies with grouping on and off, a search with no matches, a corrected command, a final failed command and an MCP error. Expand the cards and inspect long output in both themes.
+
 ### 2026-12-23 · Battery & background
 
 Compared grouped controls and permission refresh in [Eta SettingsScreen](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/SettingsScreen.kt) and failure presentation in [AgentWorkProcess](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentWorkProcess.kt) by Mangi-11 (GPLv3). AntiGem keeps its home card dimensions, search tags, shared sliders, existing error panel and both window hosts. The new home page separates display requests, CPU timeouts, Android battery access and child process controls. The top-level SettingsSection entry uses the existing GuideWriter root rule. Read Aloud and Teams use the same work state as the screen-on explanation.

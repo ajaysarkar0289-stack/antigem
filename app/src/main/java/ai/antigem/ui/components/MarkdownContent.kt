@@ -165,6 +165,7 @@ fun MarkdownBlockView(
         is MarkdownBlock.AgentTool -> {
             AgentToolCallCard(
                 toolCall = block.toolCall,
+                hasContinuation = block.hasContinuation,
                 onApprove = onApproveTool,
                 onReject = onRejectTool,
                 onTerminate = onTerminateTool,
