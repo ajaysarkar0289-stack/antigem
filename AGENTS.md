@@ -1,5 +1,6 @@
 
 ## For every AI agent (all models)
+- Before implementing a new feature that could affect multiplatform support, check the [multiplatform roadmap](docs/multiplatform_guide/README.md) and existing shared services. If the choice is still open, **ask the user first** which platforms and connection modes to support and where the feature should run. Briefly explain the tradeoffs and recommend an approach. This includes choices between shared Kotlin, the existing Go bridge and platform-specific code that affect Android, desktop, Termux, chroot, a connected PC or a remote server. Follow an approach the user has already chosen. Routine fixes and simple tasks with no cross-platform implications need no extra question.
 - For work in the [multiplatform and Device Link roadmap](docs/multiplatform_guide/README.md#verification-permissions), the user grants standing permission to compile Kotlin and run automated tests that require no installation. The user handles installs.
 - Outside that exception, do not run compile checks, builds, tests, lint, Gradle tasks, installs or other verification commands unless the user explicitly requests that specific action in the current prompt. Such permission applies only to that prompt.
 - Never use emulator in the system for testing(only if user said you in prompt to start and run inside)

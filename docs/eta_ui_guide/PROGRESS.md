@@ -42,6 +42,18 @@
 
 ## Phase log
 
+### 2026-12-23 · Read aloud in Teams
+
+Compared Mangi-11’s pinned Eta [reply actions](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/ChatMessageItem.kt#L894-L925) and [speech button](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/SpeechControls.kt#L838-L851) (GPLv3). Teams keeps AntiGem’s play control visible by the timestamp because Copy and reactions appear only after a tap. The work summary can wrap below the controls. Group, team and side chats share the regular chat player and full-screen reader.
+
+Source only. Compilation and phone review pending. Check playback from the drawer and Teams, scrolling to older replies, narrow layouts and the work link while playing.
+
+### 2026-12-23 · 8.11 · Storage Analyzer and Recycle bin
+
+Compared [Mangi-11’s pinned Eta Settings groups](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/SettingsScreen.kt#L645-L674) (GPLv3). Data & recovery uses AntiGem’s grouped title-only row to launch the same full-screen tool as Files. The analyzer, map and recovery dialogs use Files controls and theme colors. The Android storage manager remains separate.
+
+The [Files bridge follow-up](../multiplatform_guide/27.md#storage-analyzer--scoped-implementation-23-december-2026) identifies the active host in Places and scopes recovery to that machine. Android debug compilation and six targeted unit tests passed. Go storage and handler tests passed, including three focused race runs. Device review remains pending. Exercise rapid location changes, interruption during a large scan, denied storage permission, SD card removal, restore conflicts, unsaved editor buffers and package previews.
+
 ### 2026-12-23 · Empty sidebar titles
 
 Compared [Eta’s conversation title fallback](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPanePanel.kt#L1357-L1366) by Mangi-11 (GPLv3). AntiGem displays **No title** for blank titles in history and advanced search. Nested rows still prefer a supplied role. Stored titles stay unchanged. Source only.
