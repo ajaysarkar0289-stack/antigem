@@ -10,13 +10,18 @@ With Page icons only or Two pills selected under Tap action & overview, tap Try 
 
 ## Bottom navigation
 Open Settings → Chat & navigation → Bottom navigation. Set Navigation style to Bottom bar or Both. Choose Floating pills to turn the bar off and return to your saved pills. This setting controls the main Android window.
-Under Pinned pages, choose at least three pages. You can pin every available page. Drag the handles to change their order. Try the bottom bar is a local preview.
+Under Pinned pages and chats, choose at least three pages. You can pin every available page. Drag the handles to change their order. Try the bottom bar is a local preview.
 Tap an icon to open a page. Swipe sideways to see more icons. To select by dragging, hold an icon first, slide across the row and release on the page you want.
 In chat, the icons share the message box. The sidebar slides over them. Tap outside the three-dot menu to dismiss it before switching pages.
 In Browser, use the upper row for browser controls and the lower row to switch app pages. Tap the tab count to see open web pages. The app icons stay below the tab overview controls.
 Settings uses the full screen and hides both the bar and floating pills. Use Back to return.
 To reach unpinned tools, tap with two fingers to open Pages. With TalkBack, focus a tab and choose Pages from its actions. To enable the gesture, open Settings → Chat & navigation → Navigation pills → Tap action & overview → Two-finger tap. Drag a page in the overview to change its order independently of the bar.
 Turn off Hide with keyboard to keep the bar above the keyboard when space permits. Glass effects and Liquid glass follow Settings → Appearance → Glass & motion. The bar stays solid over private content and native editors, terminals and browser pages.
+
+## Pin a chat to the bottom bar
+With Bottom bar or Both enabled, long-press a conversation in the sidebar or open its three-dot menu. Tap **Pin to bottom navigation bar**, select an icon or **Choose picture**, then tap **Save**. Pictures are cropped to a square. Tap the new icon to open that conversation. The regular Chat tab and Pin to top in the sidebar work independently.
+
+Open Settings → Chat & navigation → Bottom navigation → Pinned pages and chats. Drag a handle to move a shortcut among the pages. Tap its icon to change it. Uncheck the chat to remove just the shortcut. Chats do not count toward the three required pages.
 
 ## Battery and background work
 During setup, **Allow unrestricted battery use** is optional. Later, open Settings → Battery & background → Manage battery optimization. Approve Android’s request or select AntiGem in the system list. To undo it, return there, select AntiGem and enable optimization. Device administrator protection is separate.

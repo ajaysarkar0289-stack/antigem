@@ -45,6 +45,9 @@ import ai.antigem.data.service.BackgroundRecovery
 import ai.antigem.ui.ide.IdeScreen
 import ai.antigem.ui.components.pageSnapshotSource
 import ai.antigem.ui.components.LocalBottomBar
+import ai.antigem.ui.components.ChatPinActions
+import ai.antigem.ui.components.LocalChatPinActions
+import ai.antigem.ui.components.rememberChatPinPicker
 import ai.antigem.ui.components.EmbeddedNavigation
 import ai.antigem.ui.components.LocalEmbeddedNavigation
 import ai.antigem.ui.components.LocalBottomSpace
@@ -617,13 +620,22 @@ class MainActivity : ComponentActivity() {
                         }
                         val bottomBar = rememberBottomBar(bottomNavigation, terminalPanes)
                         val pins = bottomNavigation.visiblePins(networkActive)
+                        val chatPins = if (bottomNavigation.enabled) {
+                            ChatPinActions(bottomNavigation.chats, rememberChatPinPicker(switcherPrefs))
+                        } else null
+                        val openTab: (String) -> Unit = { id ->
+                            val chat = bottomNavigation.chats[id]
+                            if (chat == null) openPageFromOverview(id)
+                            else nav.selectHistoryChat(chat.id, chat.agent)
+                        }
                         val embeddedNavigation = if (bottomBar == null) null else EmbeddedNavigation(
-                            bottomBar.height, pins, bottomNavigation.haptics,
-                            onOpen = openPageFromOverview, onOverview = { toggleOverview(true) }
+                            bottomBar.height, pins, bottomNavigation, chatViewModel.currentConversation,
+                            onOpen = openTab, onOverview = { toggleOverview(true) }
                         )
                         // The native views only need to leave TalkBack while covered.
                         val talkBackOn = ai.antigem.ui.components.LocalTalkBackOn.current
                         CompositionLocalProvider(
+                            LocalChatPinActions provides chatPins,
                             LocalBottomBar provides bottomBar,
                             LocalBottomSpace provides (bottomBar?.space ?: 0.dp),
                             ai.antigem.ui.components.LocalAppFocusCoordinator provides focusCoordinator,
@@ -963,7 +975,7 @@ class MainActivity : ComponentActivity() {
                                             active = history.activeMode,
                                             covered = showPageOverview,
                                             surface = pageSurface,
-                                            onOpen = openPageFromOverview,
+                                            onOpen = openTab,
                                             onOverview = { toggleOverview(true) }
                                         )
                                     }

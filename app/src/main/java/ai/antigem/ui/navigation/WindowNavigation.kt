@@ -2,6 +2,7 @@ package ai.antigem.ui.navigation
 
 import ai.antigem.AppViewMode
 import ai.antigem.data.local.LocalTerminalManager
+import ai.antigem.domain.model.AgentKind
 import ai.antigem.ui.agents.AgentStatusEntry
 import ai.antigem.ui.chat.ChatViewModel
 import ai.antigem.ui.drawer.HistoryPaneState
@@ -98,6 +99,15 @@ internal class WindowNavigation(
             drawer.closeForChat()
             vm.openChatFromOutside(chat.id, chat.agent)
         }
+    }
+
+    /** Bottom shortcuts and drawer rows replace the current chat within the same visit. */
+    fun selectHistoryChat(id: String, agent: AgentKind? = null) {
+        if (history.activeMode != AppViewMode.CHAT) open(AppViewMode.CHAT)
+        drawer.closeForChat()
+        TeamsNav.closeMainChat()
+        history.top.conversations.clear()
+        vm.selectHistoryChat(id, agent)
     }
 
     fun openChatLink(target: ChatTarget) {

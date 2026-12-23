@@ -25,7 +25,7 @@ import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.rounded.MoreHoriz
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -262,7 +262,7 @@ internal fun HistoryDock(
             Row(
                 Modifier.hiddenWhileOffscreen(!searching), horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                DockButton(Icons.Rounded.MoreHoriz, L.common.options, !searching,
+                DockButton(Icons.Rounded.MoreVert, L.common.options, !searching,
                     Modifier.chatAnchor(anchor, 22.dp)) { menu = true }
                 DockButton(Icons.Outlined.Settings, L.common.settings, !searching, onClick = onSettings)
             }

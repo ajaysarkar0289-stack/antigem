@@ -45,12 +45,18 @@
   ],
   "is_critical": false,
   "beta": {
-    "version_code": 175,
-    "version_name": "3.0.0-beta.4",
+    "version_code": 176,
+    "version_name": "3.0.0-beta.5",
     "changelog": [
-      "Added a customizable bottom navigation bar. Pin and reorder your favorite pages in Settings → Chat & navigation → Bottom navigation",
-      "Fixed a database version mismatch that could prevent Teams from opening after an update. Your existing chats and team data are preserved",
-      "Network Interceptor now checks its engine at startup and automatically repairs it if a terminal package update replaced it"
+      "Added Settings → Battery & background. Choose how long AntiGem keeps the phone awake for active work, manage battery optimization and control whether the screen stays on during replies",
+      "Improved background reliability for agent replies, Teams, Jarvis tasks and Read Aloud when the screen is off or you switch apps",
+      "Fixed Codex startup failures caused by missing OpenSSL libraries on older Termux installations. Open Settings → Agents → Codex → Account & CLI and tap Check for updates to repair an existing installation",
+      "Fixed Shizuku shell commands and Virtual screen timing out on some Infinix, Tecno and Itel phones",
+      "Chat now shows intermediate nonzero command exits and searches with no matches in amber. Step summaries count these separately from failures",
+      "Made the sidebar Settings and three-dot icons easier to see. The + menu in chat is narrower and shows one icon and one short label per attachment option",
+      "Fixed the Half-moon handle shape. Try opening and closing the switcher in Settings → Chat & navigation → Navigation pills → Main pill & icons",
+      "Fixed Settings titles overlapping content while scrolling and improved previews for Text size, Custom fonts, Sidebar, Chat links and navigation pills",
+      "Fixed Update Linux system disappearing briefly when returning to Terminal. Linux desktop, Termux:API, Device access and other Settings pages now show controls sooner while status checks run in the background"
     ]
   },
   "alpha": {

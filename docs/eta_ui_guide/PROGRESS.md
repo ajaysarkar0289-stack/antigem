@@ -42,6 +42,20 @@
 
 ## Phase log
 
+### 2026-12-23 · Empty sidebar titles
+
+Compared [Eta’s conversation title fallback](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPanePanel.kt#L1357-L1366) by Mangi-11 (GPLv3). AntiGem displays **No title** for blank titles in history and advanced search. Nested rows still prefer a supplied role. Stored titles stay unchanged. Source only.
+
+### 2026-12-23 · Sidebar options icon
+
+Compared [Eta’s dock buttons](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPaneChrome.kt#L876-L933) by Mangi-11 (GPLv3). AntiGem now uses vertical dots for Options beside Settings, keeping the 24 dp icon and 44 dp button. Source only.
+
+### 2026-12-23 · Bottom bar chat shortcuts
+
+Compared the pinned [Eta conversation actions](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPanePanel.kt#L1448-L1476), [composer](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatInputBar.kt) and [Settings groups](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/SettingsScreen.kt#L645-L674) by Mangi-11 (GPLv3). AntiGem adds a separate bookmark action alongside Pin to top in both chat menus. Individual chats use the existing 25 dp tab icons, scroll track and drag gesture. Settings shares the page order controls and keeps three pages available independently of the chat shortcuts. The icon picker follows the navigation pill picker and supports square picture thumbnails.
+
+Source only. Compilation, tests and phone review pending. Check both menus, regular Chat, a shortcut from Browser and Files, an already open conversation, Back, restart, picture changes, TalkBack, removal and reordering with Network hidden.
+
 ### 2026-12-23 · Sidebar, attachments and Settings previews
 
 Compared Mangi-11’s pinned Eta [ConversationPaneChrome](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPaneChrome.kt#L876-L933), [AgentChatFileAttachments](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatFileAttachments.kt#L191-L307), [AdaptiveTopAppBar](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/AdaptiveTopAppBar.kt) and [AppearanceSettingsScreen](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/AppearanceSettingsScreen.kt#L388-L451) (GPLv3). For [#441](https://github.com/antigem/antigem/issues/441), AntiGem keeps its solid drawer dock and uses 24 dp Material icons for More and Settings. The composer popup fits its four labels and shares the same actions with the small-window sheet. Send, Stop and the agent controls are unchanged.

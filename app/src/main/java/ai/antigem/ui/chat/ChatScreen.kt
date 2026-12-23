@@ -1902,15 +1902,7 @@ fun ChatScreen(
             isOpen = drawerState.revealed,
             waitingForUser = waitingForUser,
             loadHistoryMessages = viewModel::loadHistoryMessages,
-            onSelectConversation = { id ->
-                drawerState.closeForChat()
-                Log.d("CHAT_OPEN_DEBUG", "🎯 [ChatScreen] User selected conversation: id=$id")
-                ai.antigem.ui.teams.TeamsNav.closeMainChat()
-                conversationBackStack.clear()
-                if (viewModel.currentConversation.value?.id != id || !conversationError.isNullOrBlank()) {
-                    viewModel.selectConversation(id)
-                }
-            },
+            onSelectConversation = { id -> navigation.selectHistoryChat(id) },
             onNewChat = newChat,
             onDeleteConversation = { id ->
                 FeedWindow.forget(id)

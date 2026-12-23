@@ -578,6 +578,19 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     private var outsideOpenJob: Job? = null
 
+    internal fun selectHistoryChat(id: String, agent: AgentKind?) {
+        outsideOpenJob?.cancel()
+        val current = currentConversation.value
+        if (current?.id == id && conversationError.value.isNullOrBlank()) return
+        // A saved tab can be tapped before its agent has published the first history list.
+        if (agent != null && current?.id != id &&
+            (agent !in enabledAgents.value || allConversations.value.none { it.agent == agent })) {
+            openChatFromOutside(id, agent)
+        } else {
+            selectConversation(id, agent ?: agentOf(id))
+        }
+    }
+
     /** Capture before switching agents. Absence on return alone can also mean deletion. */
     internal fun unsentVisit(chat: Conversation): Conversation? {
         if (!chat.isEmptyDraft(messages.value, dmHandoff.value) || chat.isRunning || chat.stepCount != 0) return null
@@ -708,6 +721,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     fun startPersistentStream(conversationId: String) = agyBackend.startPersistentStream(conversationId)
     fun deleteConversation(id: String) {
+        viewModelScope.launch { authPreferences.editBottomNavigation { it.withoutChat(id) } }
         _contextSend.value?.takeIf { it.key.chat == id }?.let {
             discardContextSend = it
             contextSendJob?.cancel()
@@ -1269,6 +1283,12 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     suspend fun loadLocalMessages(conversationId: String): List<ChatMessage> = localBackend.loadMessages(conversationId)
 
     fun renameConversation(id: String, title: String) {
+        viewModelScope.launch {
+            authPreferences.editBottomNavigation { nav ->
+                val chat = nav.chats[ai.antigem.data.preferences.NavigationChat.keyFor(id)]
+                if (chat == null) nav else nav.withChat(chat.copy(title = title))
+            }
+        }
         when (agentOf(id)) {
             AgentKind.CLAUDE -> claudeBackend.renameConversation(id, title)
             AgentKind.OPENCODE -> openCodeBackend.renameConversation(id, title)
