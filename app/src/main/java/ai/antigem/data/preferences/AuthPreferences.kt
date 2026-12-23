@@ -717,6 +717,13 @@ class AuthPreferences(private val context: Context) {
         context.dataStore.edit { it[TERMINAL_CHAR_BASED_INPUT] = enabled }
     }
 
+    // Terminal and Connection show the same destination. Keep passwords in the editor only.
+    internal data class TerminalDestination(val ssh: Boolean, val host: String, val port: Int, val user: String)
+    internal val terminalDestination = context.dataStore.data.map {
+        TerminalDestination(it[USE_SSH_TERMINAL] ?: false, it[TERMUX_SSH_HOST] ?: "127.0.0.1",
+            it[TERMUX_SSH_PORT]?.toIntOrNull() ?: 8022, it[TERMUX_SSH_USER] ?: "root")
+    }.distinctUntilChanged()
+
     // a PC in use (Connect to PC) is the SSH server; its login is this phone's key, never a password
     // Keep a single version of all four fields when seeding a direct-SSH edit.
     internal class DirectLogin(val host: String, val port: Int, val user: String, val password: String)

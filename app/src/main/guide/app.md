@@ -4,6 +4,10 @@
 Open the sidebar from chat to see conversation history. The gear opens Settings. Use search there to find a page or jump to a particular control. Search follows the app language. The reference uses English. A result may point to a prerequisite when a feature is off.
 Use the navigation pills, bottom bar or page overview to switch between chat and tools. Back follows the pages you actually visited. In a floating chat, a shortcut opens in that window.
 
+## Try the side handle
+Open Settings → Chat & navigation → Navigation pills → Main pill & icons. Choose Right edge handle, then pick Half-moon or another shape under Handle design.
+With Page icons only or Two pills selected under Tap action & overview, tap Try handle to open the sample. Tap an icon to highlight it without leaving Settings. Tap Collapse Switcher to see the handle again.
+
 ## Bottom navigation
 Open Settings → Chat & navigation → Bottom navigation. Set Navigation style to Bottom bar or Both. Choose Floating pills to turn the bar off and return to your saved pills. This setting controls the main Android window.
 Under Pinned pages, choose at least three pages. You can pin every available page. Drag the handles to change their order. Try the bottom bar is a local preview.
@@ -68,7 +72,7 @@ On-device runs downloaded models locally. Check the runtime and installed model 
 If Codex runs in Termux and reports a missing `libssl.so.4` or `libcrypto.so.4`, open Settings → Agents → Codex → Account & CLI and tap Check for updates. This requests both OpenSSL and Codex even if Codex is already current. You can also run `pkg install openssl codex` in the phone's Termux terminal.
 
 ## Sending and revisiting work
-Use + for attachments or type @ to find a project file. Check that uploads finish. A file reference requires access from the agent's machine. A copied attachment and a link to a project file have different lifetimes.
+Tap + and choose Camera to take a picture or Photo to pick one. Document copies a file from your phone to the agent’s machine. Wait for the upload to finish. From Files shares a reference to the original file, which the agent can read or change if it has access. You can also type @ to find a project file.
 While an answer is running, queue controls can hold a follow-up. Sending now can interrupt the current turn depending on the agent. Stop affects the running work. Review the queue separately. Use the prompt list to revisit earlier questions.
 Conversation history, model context, agent memory and project files are separate. For persistent instructions look under Settings → Agents → Global context. Agent memory and Teams member knowledge have their own scopes. Project checkpoints concern files. Before restoring one, review the affected files and preserve later work.
 

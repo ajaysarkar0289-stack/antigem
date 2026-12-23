@@ -855,7 +855,7 @@ private fun SessionSurface(
 }
 
 @Composable
-private fun RowScope.SessionTitle(
+internal fun RowScope.SessionTitle(
     title: String, selected: Boolean, subtitle: String?, status: String? = null,
     statusColor: Color = MaterialTheme.colorScheme.primary
 ) {

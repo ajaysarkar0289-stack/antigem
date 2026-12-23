@@ -42,6 +42,16 @@
 
 ## Phase log
 
+### 2026-12-23 · Sidebar, attachments and Settings previews
+
+Compared Mangi-11’s pinned Eta [ConversationPaneChrome](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPaneChrome.kt#L876-L933), [AgentChatFileAttachments](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatFileAttachments.kt#L191-L307), [AdaptiveTopAppBar](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/AdaptiveTopAppBar.kt) and [AppearanceSettingsScreen](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/AppearanceSettingsScreen.kt#L388-L451) (GPLv3). For [#441](https://github.com/antigem/antigem/issues/441), AntiGem keeps its solid drawer dock and uses 24 dp Material icons for More and Settings. The composer popup fits its four labels and shares the same actions with the small-window sheet. Send, Stop and the agent controls are unchanged.
+
+The Settings header covers rows under the expanded title even on reverse scroll. The right edge preview opens in place, and the grip crops a full circle for Half-moon in both the sample and the real switcher. The position trial shares the synthetic chat. Text size and Custom fonts share samples, Sidebar uses the drawer title renderer, and Chat links keeps the chosen destination visible at narrow widths.
+
+Linux integrations use the current runtime selection immediately. Terminal, Termux:API and Pets retain readings across child visits. Linux desktop keeps status per active runtime and Device access can show the mode picker before Android returns permission status. Root checks and dispatcher writes still wait for a settled visit. Wallpaper loading is unchanged.
+
+Source only. Compilation, automated checks and phone review pending. Exercise both attachment layouts, reverse scroll on Text size, Half-moon against Compact pill with and without glass, and repeated Back trips through Terminal, Linux desktop and Termux:API. Check a runtime change, missing prerequisites, search jumps, RTL, TalkBack and a narrow window.
+
 ### 2026-12-23 · Phase 4 · Command exits in chat
 
 Compared terminal exits and group failure counts in Mangi-11’s pinned [Eta AgentToolActivity](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentToolActivity.kt#L150-L399) (GPLv3). AntiGem keeps the exact exit badge, output preview and full output. Cards use the normal tool icon and an amber badge for intermediate shell exits and standalone no-match checks. The pill counts them separately in its usual secondary text. A later successful step or reply gives context without claiming a retry. Tool errors and unresolved final exits retain the warning.

@@ -132,6 +132,7 @@ object X11DesktopManager {
         val running: Boolean = false,
         /** The desktop runs in the Ubuntu chroot (the phone's runtime): no companion package, packages from Ubuntu. */
         val chroot: Boolean = false,
+        val runtimePath: String? = null,
         val task: Task? = null,
         val runId: Long = 0,
         val progress: String? = null,
@@ -246,7 +247,7 @@ object X11DesktopManager {
                 it.copy(
                     ready = true,
                     bootstrapInstalled = true,
-                    chroot = true,
+                    chroot = true, runtimePath = install.path,
                     app = readAppInfo(ctx),
                     companion = null,
                     dbusInstalled = status["dbus-launch"] == "yes",
@@ -268,7 +269,7 @@ object X11DesktopManager {
             it.copy(
                 ready = true,
                 bootstrapInstalled = LocalEnvironmentManager.isInstalled(ctx),
-                chroot = false,
+                chroot = false, runtimePath = null,
                 app = readAppInfo(ctx),
                 companion = companion,
                 dbusInstalled = File(bin, "dbus-launch").exists(),
