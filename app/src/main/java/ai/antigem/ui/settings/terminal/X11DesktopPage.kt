@@ -24,7 +24,6 @@ import ai.antigem.data.adb.AdbConnectManager
 import ai.antigem.data.local.chroot.ChrootManager
 import ai.antigem.ui.settings.connections.ConnectionColumn
 import ai.antigem.ui.settings.chroot.ChrootRadioRow
-import android.os.Build
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.semantics.*
 import kotlinx.coroutines.delay
@@ -75,7 +74,7 @@ internal fun X11DesktopPage(open: (SettingsSection) -> Unit) {
         DesktopChoice(state)
         if (!state.running && !state.canStart) DesktopControls(state)
         BrowserChoice(state)
-        DesktopHelp(state, open)
+        ChildProcessHelp(open, x11 = true, enabled = state.task == null)
         ManualSetup(state)
     }
 }
@@ -236,45 +235,5 @@ private fun DesktopControls(state: X11.State) {
             TextButton({ confirm = false; X11.stop(context.applicationContext) }, enabled = idle) { Text(L.settings.terminal.stop) }
         },
         dismissButton = { TextButton({ confirm = false }) { Text(L.common.cancel) } }
-    )
-}
-
-@Composable
-private fun DesktopHelp(state: X11.State, open: (SettingsSection) -> Unit) {
-    val supported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    val adb by AdbConnectManager.state.collectAsState()
-    val device = adb.connectedDevice
-    var confirming by remember { mutableStateOf<String?>(null) }
-    searchDependency(!supported || device == null, "settings.x11Desktop.ifTheDesktopClosesByItself",
-        L.settings.x11Desktop.ifTheDesktopClosesByItself) { it == "settings.x11Desktop.turnOffTheLimit" }
-    ConnectionCard {
-        SearchableSetting(SettingsSection.X11_DESKTOP, L.settings.x11Desktop.ifTheDesktopClosesByItself,
-            hint = L.settings.x11Desktop.android12AndNewerStopThe, keywords = "phantom process limit killed crash") {
-            Text(L.settings.x11Desktop.ifTheDesktopClosesByItself, style = MaterialTheme.typography.titleMedium)
-        }
-        if (supported) {
-            Hint(L.settings.x11Desktop.android12AndNewerStopThe)
-            if (device == null) Hint(L.settings.x11Desktop.connectTheTerminalsAdbToThis)
-            else SearchableSetting(SettingsSection.X11_DESKTOP, L.settings.x11Desktop.turnOffTheLimit) {
-                OutlinedButton({ confirming = device.serial }, enabled = state.task == null) {
-                    Text(L.settings.x11Desktop.turnOffTheLimit)
-                }
-            }
-            TaskOutput(state, Task.CHILD_LIMIT)
-        } else Hint(L.settings.terminal.older)
-    }
-    DirectoryLinks(ADB_CONNECT to Icons.Outlined.PhonelinkSetup, open = open)
-    if (device != null && confirming == device.serial && LocalSettingsPresented.current) AlertDialog(
-        onDismissRequest = { confirming = null },
-        title = { Text(L.settings.x11Desktop.turnOffTheLimit) },
-        text = { Text(L.settings.terminal.limit(device.serial)) },
-        confirmButton = {
-            TextButton({
-                confirming = null
-                if (AdbConnectManager.state.value.connectedDevice?.serial == device.serial)
-                    X11.disableChildProcessLimit(device.serial)
-            }, enabled = state.task == null) { Text(L.settings.x11Desktop.turnOffTheLimit) }
-        },
-        dismissButton = { TextButton({ confirming = null }) { Text(L.common.cancel) } }
     )
 }

@@ -107,7 +107,7 @@ object X11DesktopManager {
     }
 
     /** What is running right now, so the screen shows progress and the log in that step. */
-    enum class Task { APP, COMPANION, DESKTOP, BROWSER, START, CHILD_LIMIT }
+    enum class Task { APP, COMPANION, DESKTOP, BROWSER, START }
 
     data class AppInfo(
         val versionName: String?,
@@ -690,23 +690,6 @@ object X11DesktopManager {
         } finally {
             stopRequested = false
         }
-    }
-
-    // ---------------- optional: Android's child process limit ----------------
-
-    /**
-     * Turns off Android 12+'s limit on processes started by apps (it kills them past ~32 in total,
-     * and a desktop starts many), through the terminal's adb connected to this phone.
-     */
-    fun disableChildProcessLimit(serial: String) = runTask(Task.CHILD_LIMIT) {
-        val inner = "/system/bin/device_config set_sync_disabled_for_tests persistent; " +
-            "/system/bin/device_config put activity_manager max_phantom_processes 2147483647; " +
-            "/system/bin/settings put global settings_enable_monitor_phantom_procs false; " +
-            "echo max_phantom_processes=\$(/system/bin/device_config get activity_manager max_phantom_processes); " +
-            "echo settings_enable_monitor_phantom_procs=\$(/system/bin/settings get global settings_enable_monitor_phantom_procs)"
-        val install = chroot
-        if (install != null) chrootTask(install, L.x11.desktopManager.changingTheLimitOverAdb, "adb -s '$serial' shell '$inner'", asRoot = false, timeoutSeconds = 60)
-        else shellTask(L.x11.desktopManager.changingTheLimitOverAdb, "adb -s '$serial' shell '$inner'", 60)
     }
 
     // ---------------- helpers ----------------

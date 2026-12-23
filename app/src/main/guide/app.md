@@ -14,6 +14,18 @@ Settings uses the full screen and hides both the bar and floating pills. Use Bac
 To reach unpinned tools, tap with two fingers to open Pages. With TalkBack, focus a tab and choose Pages from its actions. To enable the gesture, open Settings → Chat & navigation → Navigation pills → Tap action & overview → Two-finger tap. Drag a page in the overview to change its order independently of the bar.
 Turn off Hide with keyboard to keep the bar above the keyboard when space permits. Glass effects and Liquid glass follow Settings → Appearance → Glass & motion. The bar stays solid over private content and native editors, terminals and browser pages.
 
+## Battery and background work
+During setup, **Allow unrestricted battery use** is optional. Later, open Settings → Battery & background → Manage battery optimization. Approve Android’s request or select AntiGem in the system list. To undo it, return there, select AntiGem and enable optimization. Device administrator protection is separate.
+If a reply stalls when you switch apps, also check AntiGem’s app info under Battery or Background power. On vivo, look for **Allow high background power consumption**. Settings → About & help → Troubleshoot offers the battery request when agents run on this phone. A connection abort can also come from a VPN or network change.
+
+**Keep working with the screen off** gives agent replies, Teams work, on-device generation, Jarvis tasks and Read Aloud a CPU wake lock when you switch apps or lock the phone. **Keep the screen on during work** controls the visible display separately. Automatic timeout defaults to 10 minutes. The display timer starts when work begins. The background timer starts the first time you leave or lock the screen. Returning to the same work does not reset either timer. Finishing work or pausing reading releases its request.
+For longer work, use **Hold a manual CPU wake lock**, **Acquire wakelock** in the ongoing notification or `termux-wake-lock`. Release it there or use `termux-wake-unlock`. The manual timeout defaults to one hour. Releasing a manual lock leaves independent work running. Both timeouts allow 1 minute to 24 hours. Use the minus and plus buttons for exact minutes. Confirm the battery cost above two hours.
+The Wi-Fi performance lock can increase battery use. On Android 10 and later, low latency requires a Wi-Fi connection, a visible app and the screen on. Battery access and wake locks cannot guarantee that a phone will keep a process or network connection alive.
+
+## Android stops child processes
+If terminal programs or X11 are killed, open Settings → Battery & background → Open Developer options. If needed, enable Developer options by tapping Build number seven times in About phone. Look for **Disable child process restrictions** and turn it on if available. Turn the same switch off to undo it. This affects all apps and addresses process limits separately from background pauses.
+For ADB, use **Device access** to connect to this phone, return and tap **Check ADB tools**. Choose **Turn off the limit** and confirm the device. The same action appears under X11. **Remove the ADB override** clears the relevant setting, including a custom value. It does not undo other DeviceConfig changes. Some phones may ignore or reset the override.
+
 ## Running commands
 A counter above the composer shows commands running for at least five seconds in the selected chat. Tap it to see elapsed time and whether each command is in the foreground or background. When available, Stop targets that command. Stop turn interrupts the assistant and can affect other commands in the turn. A background command may keep running. Review the confirmation before proceeding.
 

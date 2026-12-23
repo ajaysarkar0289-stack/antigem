@@ -1397,6 +1397,19 @@ fun AgentErrorCard(
                     color = colors.onSurfaceVariant)
             }
         }
+        val aborted = remember(error) {
+            listOf(error.title, error.userMessage, error.shortError, error.fullError).any {
+                it.contains("software caused connection abort", ignoreCase = true) ||
+                    it.contains("ECONNABORTED", ignoreCase = true)
+            }
+        }
+        if (aborted && !ai.antigem.data.preferences.AuthPreferences.currentRemoteMode && !rememberBatteryExemption()) {
+            Text(L.settings.power.abortHint, Modifier.padding(horizontal = 14.dp),
+                fontSize = 13.sp, lineHeight = 19.sp, color = colors.onSurfaceVariant)
+            TextButton({ ai.antigem.data.power.BatteryAccess.open(context) }, modifier = Modifier.padding(horizontal = 6.dp)) {
+                Text(L.settings.power.manage)
+            }
+        }
         if (reconnect || hasDetails) {
             HorizontalDivider(thickness = .5.dp, color = colors.onSurface.copy(alpha = .1f))
         }

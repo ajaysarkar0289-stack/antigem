@@ -103,6 +103,7 @@ internal fun ChatSettingsContent(
                             vm.isDevModeEnabled.homeValue(), vm.floatingSwitcherHandleIcon.homeValue(),
                             vm.floatingSwitcherItems.homeValue(), vm.floatingSwitcherOrientation.homeValue())
                     }
+                BATTERY -> BatteryPage(nav::open)
                 NOTIFICATIONS -> ai.antigem.ui.settings.notifications.NotificationsPage(nav::open)
                 LANGUAGE, LANGUAGE_STORE, LANGUAGE_CREATE -> LanguageScreen(section, nav::open) { nav.open(SettingsRoute.LanguageTexts(it)) }
                 LANGUAGE_TEXTS -> ai.antigem.ui.settings.language.LanguageTextsScreen((route as SettingsRoute.LanguageTexts).id,
@@ -292,7 +293,7 @@ private fun SettingsDestination(
     ) {
         when (target) {
             SERVER_ADDRESSES, SERVER_SSH, SERVER_CONTROL, SERVER_FORWARDS, SERVER_SECURITY, SERVER_PATHS, UBUNTU_SESSION, UBUNTU_STORAGE, UBUNTU_NETWORK, UBUNTU_PACKAGES, UBUNTU_BACKUP, UBUNTU_MAINTENANCE, GITHUB_ACCOUNT, GITHUB_IDENTITY, GITHUB_REPOS, GITLAB_ACCOUNT, GITLAB_IDENTITY, GITLAB_REPOS, APP_RESET, CONNECT_PC, UBUNTU_CHROOT, GITHUB, GITLAB,
-            TERMUX_ONLY, MAIN, AGENTS, CONNECTIONS, DEVICE_TOOLS, EXTENSIONS, AGENT_TOOLS, DATA_RECOVERY, ABOUT_HELP, NOTIFICATIONS,
+            TERMUX_ONLY, MAIN, AGENTS, CONNECTIONS, DEVICE_TOOLS, EXTENSIONS, AGENT_TOOLS, DATA_RECOVERY, ABOUT_HELP, BATTERY, NOTIFICATIONS,
             READ_ALOUD, MESSAGE_DETAILS, AGENT_STEPS, CHAT_LINKS, AGENT_PICKER, CHAT_HEADER, CHAT_SIDEBAR, CHAT_JUMP,
             BOTTOM_NAVIGATION, PILL_HANDLE, PILL_PAGES, PILL_OVERVIEW, PILL_POSITION,
             LANGUAGE_STORE, LANGUAGE_CREATE,

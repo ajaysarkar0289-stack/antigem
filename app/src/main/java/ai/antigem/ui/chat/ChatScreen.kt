@@ -20,7 +20,6 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
 import android.util.Log
-import android.view.WindowManager
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.compose.animation.*
@@ -158,7 +157,6 @@ import ai.antigem.ui.components.ProjectPickerDialog
 import ai.antigem.ui.components.ToolCallExpansionCache
 import ai.antigem.ui.components.CodeBlockExpansionCache
 import ai.antigem.ui.bubble.FloatingChatActivity
-import android.app.Activity
 import ai.antigem.ui.drawer.ArtifactsDrawerContent
 import androidx.compose.material.icons.outlined.Layers
 import androidx.compose.ui.unit.LayoutDirection
@@ -541,20 +539,7 @@ fun ChatScreen(
     val hubStatus by viewModel.hubStatus.collectAsState()
     val systemConnectionState by viewModel.systemConnectionState.collectAsState()
     val isNetworkConnected by viewModel.isNetworkConnectedState.collectAsState()
-    val isAnyGenerationOrTaskActive by viewModel.isAnyGenerationOrTaskActive.collectAsState()
     val screenAwakeReasons by viewModel.screenAwakeReasons.collectAsState()
-
-    DisposableEffect(isAnyGenerationOrTaskActive) {
-        val window = (context as? Activity)?.window
-        if (isAnyGenerationOrTaskActive) {
-            window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        } else {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        }
-        onDispose {
-            window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        }
-    }
 
     // The account refresh only needs a completed opening, not a recomposition of the chat.
     val notifyHistoryOpen by rememberUpdatedState(onHistoryOpenChanged)
@@ -1806,7 +1791,7 @@ fun ChatScreen(
                     !newChatEmpty && it.id.isNotBlank() && ai.antigem.ui.drawer.conversationHasActions(it)
                 },
                 agents = agentEntries, showStatus = showStatus,
-                awakeReasons = screenAwakeReasons.takeIf { isAnyGenerationOrTaskActive },
+                awakeReasons = screenAwakeReasons.takeIf { it.isNotEmpty() },
                 shortcuts = shortcuts, floating = isInFloatingWindow, telemetry = isDevModeEnabled,
                 drawerOpen = drawerState.revealed, showMenuTip = !isInFloatingWindow && !showSettingsDialog,
                 onBack = navigateBackConversation.takeIf { conversationBackStack.isNotEmpty() },

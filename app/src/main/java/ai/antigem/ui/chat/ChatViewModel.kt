@@ -15,6 +15,7 @@ import ai.antigem.data.context.GlobalContext
 import ai.antigem.data.context.PromptVariables
 import ai.antigem.data.daemon.IdeDaemonManager
 import ai.antigem.data.preferences.AuthPreferences
+import ai.antigem.data.power.WorkPower
 import ai.antigem.data.remote.AgyHubClient
 import ai.antigem.data.remote.AntiGemGuide
 import ai.antigem.data.remote.PromptExpansion
@@ -352,65 +353,16 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     val activeInstances = agyBackend.activeInstances
     /** An Antigravity voice call is on (it keeps the screen on, minimized too). */
     private val voiceCallActive = ai.antigem.data.voice.AgyVoiceCall.state.map { it.active }.distinctUntilChanged()
-    /**
-     * Keeps the screen on: an Antigravity voice call is on, an Antigravity chat or task is working, a Claude Code chat is working (the one on screen, or
-     * any other the session list shows as running), a Jarvis task runs, or Jarvis' keep-screen-on setting asks for it.
-     */
-    val isAnyGenerationOrTaskActive: StateFlow<Boolean> = combine(
-        agyBackend.isAnyGenerationOrTaskActive,
-        claudeBackend.isCurrentChatActivelyRunning,
-        claudeBackend.conversations,
-        combine(
-            ai.antigem.data.jarvis.JarvisController.keepScreenAwake, openCodeBackend.isCurrentChatActivelyRunning, openCodeBackend.conversations,
-            codexBackend.isCurrentChatActivelyRunning, codexBackend.conversations
-        ) { j, ocTurn, ocChats, cxTurn, cxChats ->
-            j || ocTurn || ocChats.any { it.isRunning } || cxTurn || cxChats.any { it.isRunning }
-        },
-        ai.antigem.data.jarvis.JarvisTasks.anyActive
-    ) { agy, claudeTurn, claudeChats, jarvisOrOpenCode, tasks ->
-        agy || claudeTurn || claudeChats.any { it.isRunning } || jarvisOrOpenCode || tasks
-    }.combine(combine(dshBackend.isCurrentChatActivelyRunning, dshBackend.conversations) { turn, chats -> turn || chats.any { it.isRunning } }) { work, dsh -> work || dsh }
-        .combine(voiceCallActive) { work, call -> work || call }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+    private val activeWork = observeActiveWork()
+        .onEach { WorkPower.running(it.ids) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    /**
-     * Why the screen is kept on, one line per cause (same conditions as [isAnyGenerationOrTaskActive]); shown when
-     * the screen-on icon in the chat bar is tapped.
-     */
     val screenAwakeReasons: StateFlow<List<String>> = combine(
-        combine(agyBackend.conversations, agyBackend.activeInstances, ::Pair),
-        combine(claudeBackend.isCurrentChatActivelyRunning, claudeBackend.currentConversation, ::Pair),
-        claudeBackend.conversations,
-        ai.antigem.data.jarvis.JarvisController.keepScreenAwake,
-        ai.antigem.data.jarvis.JarvisTasks.anyActive
-    ) { (agyChats, instances), (claudeTurn, current), claudeChats, jarvis, tasks ->
-        fun names(titles: List<String>): String {
-            val shown = titles.map { "“${it.ifBlank { "Untitled chat" }.take(40)}”" }.take(2).joinToString(", ")
-            return if (titles.size > 2) L.chat.viewModel.shownAndValueMore(shown, titles.size - 2) else shown
-        }
+        activeWork, WorkPower.display, ai.antigem.data.jarvis.JarvisController.keepScreenAwake, voiceCallActive
+    ) { work, display, jarvis, call ->
         buildList {
-            val agyWorking = agyChats.filter { it.isRunning }
-            val agyBackground = agyChats.filter { !it.isRunning && (it.notFullyIdle || it.hasActivity) }
-            if (agyWorking.isNotEmpty()) add(L.chat.viewModel.antigravityIsWorkingInNames(names(agyWorking.map { it.title })))
-            if (agyBackground.isNotEmpty()) add(L.chat.viewModel.antigravityHasBackgroundWorkInNames(names(agyBackground.map { it.title })))
-            val listed = (agyWorking + agyBackground).map { it.id }.toSet()
-            val otherInstances = instances.count { it.conversationId !in listed }
-            if (otherInstances > 0) add(if (otherInstances == 1) L.chat.viewModel.anAntigravityInstanceIsRunning else L.chat.viewModel.otherinstancesAntigravityInstancesAre(otherInstances))
-            val claudeOpen = current?.takeIf { claudeTurn && it.agent == AgentKind.CLAUDE }
-            if (claudeOpen != null) add(L.chat.viewModel.claudeIsReplyingInNames(names(listOf(claudeOpen.title))))
-            val claudeOthers = claudeChats.filter { it.isRunning && it.id != claudeOpen?.id }
-            if (claudeOthers.isNotEmpty()) add(L.chat.viewModel.claudeIsWorkingInNames(names(claudeOthers.map { it.title })))
-            if (claudeTurn && claudeOpen == null && claudeOthers.isEmpty()) add(L.chat.viewModel.claudeIsReplying)
-            val openCodeChats = openCodeBackend.conversations.value.filter { it.isRunning }
-            if (openCodeChats.isNotEmpty()) add(L.chat.viewModel.opencodeIsWorkingInNames(names(openCodeChats.map { it.title })))
-            else if (openCodeBackend.isCurrentChatActivelyRunning.value) add(L.chat.viewModel.opencodeIsReplying)
-            val codexChats = codexBackend.conversations.value.filter { it.isRunning }
-            if (codexChats.isNotEmpty()) add(L.chat.viewModel.codexIsWorkingInNames(names(codexChats.map { it.title })))
-            else if (codexBackend.isCurrentChatActivelyRunning.value) add(L.chat.viewModel.codexIsReplying)
-            val dshChats = dshBackend.conversations.value.filter { it.isRunning }
-            if (dshChats.isNotEmpty()) add(L.chat.viewModel.deepseekHarnessIsWorkingInNames(names(dshChats.map { it.title })))
-            else if (dshBackend.isCurrentChatActivelyRunning.value) add(L.chat.viewModel.deepseekHarnessIsReplying)
-            if (tasks) add(L.chat.viewModel.aJarvisTaskIsRunning)
+            if (call) add(L.chat.viewModel.aVoiceCallWithAntigravityIs)
+            if (display && work != null) addAll(work.reasons())
             if (jarvis) add(
                 when (ai.antigem.data.jarvis.JarvisPreferences.keepScreenOn.value) {
                     "active" -> L.chat.viewModel.jarvisIsActiveJarvisSettingKeep
@@ -418,8 +370,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                 }
             )
         }
-    }.combine(voiceCallActive) { reasons, call -> if (call) listOf(L.chat.viewModel.aVoiceCallWithAntigravityIs) + reasons else reasons }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
     val isCurrentChatActivelyRunning = byAgent(agyBackend.isCurrentChatActivelyRunning, claudeBackend.isCurrentChatActivelyRunning, openCodeBackend.isCurrentChatActivelyRunning, codexBackend.isCurrentChatActivelyRunning, localBackend.isStreaming, dshBackend.isCurrentChatActivelyRunning)
     val isCurrentChatBackgroundActive = byAgent(agyBackend.isCurrentChatBackgroundActive, alwaysFalse, alwaysFalse, alwaysFalse, alwaysFalse, alwaysFalse)
     val connectionState = agyBackend.connectionState

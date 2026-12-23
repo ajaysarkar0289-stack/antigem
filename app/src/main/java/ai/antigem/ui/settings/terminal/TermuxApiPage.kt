@@ -26,7 +26,6 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -91,12 +90,7 @@ internal fun TermuxApiPage(open: (SettingsSection) -> Unit) {
             delay(2000)
         }
     }
-    val view = LocalView.current
-    if (active && output.running) DisposableEffect(view) {
-        val before = view.keepScreenOn
-        view.keepScreenOn = true
-        onDispose { view.keepScreenOn = before }
-    }
+    ai.antigem.ui.components.KeepScreenOn(active && output.running)
     val available = status
     if (available == null) {
         ConnectionColumn { SettingsCardRow { SettingsStatus(SettingsState.Busy, L.common.checking) } }

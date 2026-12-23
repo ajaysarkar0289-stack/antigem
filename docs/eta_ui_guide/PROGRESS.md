@@ -42,6 +42,14 @@
 
 ## Phase log
 
+### 2026-12-23 · Battery & background
+
+Compared grouped controls and permission refresh in [Eta SettingsScreen](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/SettingsScreen.kt) and failure presentation in [AgentWorkProcess](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentWorkProcess.kt) by Mangi-11 (GPLv3). AntiGem keeps its home card dimensions, search tags, shared sliders, existing error panel and both window hosts. The new home page separates display requests, CPU timeouts, Android battery access and child process controls. The top-level SettingsSection entry uses the existing GuideWriter root rule. Read Aloud and Teams use the same work state as the screen-on explanation.
+
+Android debug Kotlin compilation, Settings index generation and desktop Kotlin compilation passed on Linux with JDK 21. The six WorkPowerPolicy tests passed on both targets. The full Android run had 630 passes, nine failures in CodexTranscriptTest and two OpenCodeTranscriptTest skips due to missing recordings, as previously [documented for Codex](../background_processes/verification.md). A focused rerun of power, chat, components, navigation, Settings, audio, Teams and Jarvis passed 237/237. The shared Markdown parser test now supplies its own size bound without importing Android clipboard code. The desktop suite passed 392/392 including the Go fixtures.
+
+Phone review pending. Check main and floating windows, muted chat alerts, waiting approvals, parallel work, pause and replay, manual expiry and reacquisition, both long-duration confirmations, permission return and cancellation, Settings search, TalkBack and narrow layouts. Compare a screen-off run and an app switch on OriginOS with the bridge timestamps and the phone’s battery policy recorded.
+
 ### 2026-12-22 · Bottom bar colors across pages
 
 Compared the surface and home chat palette in the pinned [Eta AgentAppTheme](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/app/AgentAppTheme.kt#L182-L242) and the backdrop in [AgentAppShell](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/app/AgentAppShell.kt#L164-L177) by Mangi-11 (GPLv3). AntiGem now uses the active page’s bottom surface for the standalone tabs, glass tint and system navigation area. Run and the IDE track their open terminal panels independently. Teams uses the same route choice for the page and the bar. Private Space keeps its solid background and supplies no capture layer.
