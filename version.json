@@ -48,6 +48,7 @@
     "version_code": 176,
     "version_name": "3.0.0-beta.5",
     "changelog": [
+      "Added Storage Analyzer to the file explorer. Open Files → Places → Storage Analyzer to find large files and folders, see what grew since your last scan and move unwanted items to the Recycle bin",
       "Added Settings → Battery & background. Choose how long AntiGem keeps the phone awake for active work, manage battery optimization and control whether the screen stays on during replies",
       "Improved background reliability for agent replies, Teams, Jarvis tasks and Read Aloud when the screen is off or you switch apps",
       "Fixed Codex startup failures caused by missing OpenSSL libraries on older Termux installations. Open Settings → Agents → Codex → Account & CLI and tap Check for updates to repair an existing installation",
