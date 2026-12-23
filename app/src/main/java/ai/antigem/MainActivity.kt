@@ -45,9 +45,8 @@ import ai.antigem.data.service.BackgroundRecovery
 import ai.antigem.ui.ide.IdeScreen
 import ai.antigem.ui.components.pageSnapshotSource
 import ai.antigem.ui.components.LocalBottomBar
-import ai.antigem.ui.components.ChatPinActions
 import ai.antigem.ui.components.LocalChatPinActions
-import ai.antigem.ui.components.rememberChatPinPicker
+import ai.antigem.ui.components.rememberChatPinActions
 import ai.antigem.ui.components.EmbeddedNavigation
 import ai.antigem.ui.components.LocalEmbeddedNavigation
 import ai.antigem.ui.components.LocalBottomSpace
@@ -351,6 +350,7 @@ class MainActivity : ComponentActivity() {
             val bottomNavigation by switcherPrefs.bottomNavigation.collectAsState(
                 initial = remember(switcherPrefs) { switcherPrefs.bottomNavigationSync() }
             )
+            SideEffect { nav.chatTabs.config = bottomNavigation.takeIf { it.enabled } }
             val pageOverviewInUse = pillMode.hasOverview || bottomNavigation.enabled
             // Where the chat's bottom input area starts (root px); read only inside the switcher, so updates don't
             // recompose this whole screen.
@@ -621,12 +621,15 @@ class MainActivity : ComponentActivity() {
                         val bottomBar = rememberBottomBar(bottomNavigation, terminalPanes)
                         val pins = bottomNavigation.visiblePins(networkActive)
                         val chatPins = if (bottomNavigation.enabled) {
-                            ChatPinActions(bottomNavigation.chats, rememberChatPinPicker(switcherPrefs))
+                            rememberChatPinActions(switcherPrefs, bottomNavigation.chats)
                         } else null
                         val openTab: (String) -> Unit = { id ->
                             val chat = bottomNavigation.chats[id]
-                            if (chat == null) openPageFromOverview(id)
-                            else nav.selectHistoryChat(chat.id, chat.agent)
+                            when {
+                                chat != null -> nav.selectHistoryChat(chat.id, chat.agent)
+                                id == "chat" -> nav.openMainChatTab()
+                                else -> openPageFromOverview(id)
+                            }
                         }
                         val embeddedNavigation = if (bottomBar == null) null else EmbeddedNavigation(
                             bottomBar.height, pins, bottomNavigation, chatViewModel.currentConversation,

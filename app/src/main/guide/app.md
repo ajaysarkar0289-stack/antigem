@@ -19,7 +19,9 @@ To reach unpinned tools, tap with two fingers to open Pages. With TalkBack, focu
 Turn off Hide with keyboard to keep the bar above the keyboard when space permits. Glass effects and Liquid glass follow Settings → Appearance → Glass & motion. The bar stays solid over private content and native editors, terminals and browser pages.
 
 ## Pin a chat to the bottom bar
-With Bottom bar or Both enabled, long-press a conversation in the sidebar or open its three-dot menu. Tap **Pin to bottom navigation bar**, select an icon or **Choose picture**, then tap **Save**. Pictures are cropped to a square. Tap the new icon to open that conversation. The regular Chat tab and Pin to top in the sidebar work independently.
+With Bottom bar or Both enabled, long-press a conversation in the sidebar or open its three-dot menu. Tap **Pin to bottom navigation bar**, select an icon or **Choose picture**, then tap **Save**. Pictures are cropped to a square. Tap the new icon to open that conversation. Switch between pinned chats, then tap **Chat** to return to your last regular conversation or unsent draft. If there’s no regular conversation to return to, Chat opens a new draft. **Pin to top** only changes the sidebar order.
+
+To remove a shortcut, long-press the chat in the sidebar or open its three-dot menu and tap **Unpin from bottom navigation bar**. The conversation and its sidebar pin stay in place.
 
 Open Settings → Chat & navigation → Bottom navigation → Pinned pages and chats. Drag a handle to move a shortcut among the pages. Tap its icon to change it. Uncheck the chat to remove just the shortcut. Chats do not count toward the three required pages.
 

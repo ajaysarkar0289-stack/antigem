@@ -38,10 +38,33 @@ import kotlinx.coroutines.launch
 
 internal class ChatPinActions(
     val chats: Map<String, NavigationChat>,
-    val edit: (NavigationChat) -> Unit
+    val edit: (NavigationChat) -> Unit,
+    val unpin: (NavigationChat) -> Unit
 )
 
 internal val LocalChatPinActions = compositionLocalOf<ChatPinActions?> { null }
+
+@Composable
+internal fun rememberChatPinActions(prefs: AuthPreferences, chats: Map<String, NavigationChat>): ChatPinActions {
+    val edit = rememberChatPinPicker(prefs)
+    val scope = rememberCoroutineScope()
+    return remember(prefs, chats, edit, scope) {
+        ChatPinActions(chats, edit) { chat ->
+            scope.launch {
+                try {
+                    prefs.editBottomNavigation { current ->
+                        if (current.shortcutKey(chat.id, chat.agent) != null) current.withoutChat(chat.id) else current
+                    }
+                    AppToastHelper.showToast(L.settings.bottomNav.removed, ChatToastType.SUCCESS)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (_: Exception) {
+                    AppToastHelper.showToast(L.settings.bottomNav.removeFailed, ChatToastType.ERROR)
+                }
+            }
+        }
+    }
+}
 
 internal fun chatPinIcon(key: String): ImageVector = when (key) {
     "chat" -> Icons.Outlined.Chat

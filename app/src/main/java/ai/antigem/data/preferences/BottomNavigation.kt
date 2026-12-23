@@ -53,6 +53,12 @@ internal data class BottomNavigation(
         return copy(pins = next, chats = chats.filterKeys { it in next })
     }
 
+    fun shortcutKey(id: String, agent: AgentKind): String? {
+        if (chats.isEmpty()) return null
+        val key = NavigationChat.keyFor(id)
+        return key.takeIf { chats[it]?.agent == agent }
+    }
+
     fun withChat(chat: NavigationChat): BottomNavigation {
         if (chat.id.isBlank()) return this
         return copy(pins = if (chat.key in chats) pins else pins + chat.key,

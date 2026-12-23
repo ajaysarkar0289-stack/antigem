@@ -578,17 +578,20 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
 
     private var outsideOpenJob: Job? = null
 
-    internal fun selectHistoryChat(id: String, agent: AgentKind?) {
+    /** Return only a deferred selection so a tap on Chat can cancel a still-loading shortcut. */
+    internal fun selectHistoryChat(id: String, agent: AgentKind?): Job? {
         outsideOpenJob?.cancel()
         val current = currentConversation.value
-        if (current?.id == id && conversationError.value.isNullOrBlank()) return
+        val same = current?.id == id && (agent == null || current.agent == agent)
+        if (same && conversationError.value.isNullOrBlank()) return null
         // A saved tab can be tapped before its agent has published the first history list.
-        if (agent != null && current?.id != id &&
+        if (agent != null && !same &&
             (agent !in enabledAgents.value || allConversations.value.none { it.agent == agent })) {
             openChatFromOutside(id, agent)
-        } else {
-            selectConversation(id, agent ?: agentOf(id))
+            return outsideOpenJob
         }
+        selectConversation(id, agent ?: agentOf(id))
+        return null
     }
 
     /** Capture before switching agents. Absence on return alone can also mean deletion. */
@@ -599,28 +602,29 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         return chat.takeUnless { allConversations.value.any { it.id == chat.id && it.agent == chat.agent } }
     }
 
-    internal fun restoreVisitedChat(id: String, agent: AgentKind, draft: Conversation?, shared: Boolean) {
+    internal fun restoreVisitedChat(id: String, agent: AgentKind, draft: Conversation?, shared: Boolean): Boolean {
         outsideOpenJob?.cancel()
         val current = currentConversation.value
-        if (current?.id == id && current.agent == agent) return
+        if (current?.id == id && current.agent == agent) return true
         if (agent !in enabledAgents.value) {
             ai.antigem.ui.components.AppToastHelper.showToast(
                 L.chat.viewModel.agentlabelIsTurnedOffTurnIt(ai.antigem.data.homescreen.HomeIcons.agentLabel(agent)),
                 ai.antigem.ui.components.ChatToastType.INFO
             )
-            return
+            return false
         }
         val chats = allConversations.value
         val listed = chats.any { it.id == id && it.agent == agent }
         if (!listed && draft?.id == id && draft.agent == agent) {
             attachNewChat(agent, shared, draft)
-            return
+            return true
         }
         if (!listed && chats.any { it.agent == agent }) {
             ai.antigem.ui.components.AppToastHelper.showToast(L.chat.viewModel.previousChatUnavailable)
-            return
+            return false
         }
         openChatFromOutside(id, agent)
+        return true
     }
 
     /**
@@ -638,7 +642,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         }
         outsideOpenJob?.cancel()
         outsideOpenJob = viewModelScope.launch {
-            if (currentConversation.value?.id == id) return@launch
+            if (currentConversation.value?.let { it.id == id && it.agent == agent } == true) return@launch
             val list = when (agent) {
                 AgentKind.AGY -> _conversations
                 AgentKind.CLAUDE -> claudeBackend.conversations
@@ -648,7 +652,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
                 AgentKind.DSH -> dshBackend.conversations
             }
             withTimeoutOrNull(if (agent == AgentKind.AGY) 20_000L else 8_000L) { list.first { it.isNotEmpty() } }
-            if (currentConversation.value?.id != id) selectConversation(id, agent)
+            if (currentConversation.value?.let { it.id == id && it.agent == agent } != true) selectConversation(id, agent)
         }
     }
 

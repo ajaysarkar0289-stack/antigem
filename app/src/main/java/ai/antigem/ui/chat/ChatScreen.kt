@@ -1754,6 +1754,7 @@ fun ChatScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     val newChat: () -> Unit = {
+        navigation.rememberMainChat()
         drawerState.closeForChat()
         ai.antigem.ui.teams.TeamsNav.closeMainChat()
         conversationBackStack.clear()

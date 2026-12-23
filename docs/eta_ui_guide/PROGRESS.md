@@ -62,7 +62,15 @@ Compared [Eta’s conversation title fallback](https://github.com/Mangi-11/Eta/b
 
 Compared [Eta’s dock buttons](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPaneChrome.kt#L876-L933) by Mangi-11 (GPLv3). AntiGem now uses vertical dots for Options beside Settings, keeping the 24 dp icon and 44 dp button. Source only.
 
+### 2026-12-23 · Returning from a pinned chat
+
+Compared the separate conversation selection and pin callbacks in Mangi-11’s pinned [Eta AgentAppShell](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/app/AgentAppShell.kt#L210-L222) (GPLv3). AntiGem keeps a return point for the main window’s Chat tab. Switching between pinned chats leaves the last regular conversation, its agent, unsent draft and conversation history available. Tapping Chat restores that state within the Chat pane or starts a draft if the previous chat is unavailable. The tab indicator uses the same conversation and agent match as navigation.
+
+Added BottomChatTabsTest. Compilation, automated tests and phone review pending. Exercise Chat → pin A → pin B → Chat, an unsent draft, a pin from Files, a delayed agent response, unpinning and Back.
+
 ### 2026-12-23 · Bottom bar chat shortcuts
+
+The sidebar long-press menu and chat header now offer **Unpin from bottom navigation bar** beside **Change bottom bar icon** for a matching shortcut. AntiGem keeps this action separate from Eta’s sidebar pin toggle. Both menus use the same saved shortcut removal as Settings. Phone review should include a chat pinned in both places and a shortcut with a custom picture.
 
 Compared the pinned [Eta conversation actions](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPanePanel.kt#L1448-L1476), [composer](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatInputBar.kt) and [Settings groups](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/SettingsScreen.kt#L645-L674) by Mangi-11 (GPLv3). AntiGem adds a separate bookmark action alongside Pin to top in both chat menus. Individual chats use the existing 25 dp tab icons, scroll track and drag gesture. Settings shares the page order controls and keeps three pages available independently of the chat shortcuts. The icon picker follows the navigation pill picker and supports square picture thumbnails.
 

@@ -55,6 +55,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.outlined.AppShortcut
 import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.outlined.BookmarkRemove
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.Unarchive
 import androidx.compose.material.icons.outlined.PushPin
@@ -1073,10 +1074,13 @@ internal fun chatActionGroups(
             AppToastHelper.showToast(if (isPinned) L.drawer.chatHistoryDrawer.chatUnpinned else L.drawer.chatHistoryDrawer.chatPinned, ChatToastType.SUCCESS)
         })
         if (chatPins != null && conv.id.isNotBlank()) {
-            val existing = chatPins.chats[NavigationChat.keyFor(conv.id)]
+            val existing = chatPins.chats[NavigationChat.keyFor(conv.id)]?.takeIf { it.agent == conv.agent }
             val label = if (existing == null) L.settings.bottomNav.pinChat else L.settings.bottomNav.changeIcon
             add(action(Icons.Outlined.BookmarkBorder, label) {
                 chatPins.edit(existing?.copy(title = conv.title) ?: NavigationChat(conv.id, conv.title, conv.agent))
+            })
+            if (existing != null) add(action(Icons.Outlined.BookmarkRemove, L.settings.bottomNav.unpinChat) {
+                chatPins.unpin(existing)
             })
         }
         // every agent: AGY renames go to the daemon annotations

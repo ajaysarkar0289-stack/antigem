@@ -2,7 +2,6 @@ package ai.antigem.ui.components
 
 import ai.antigem.AppViewMode
 import ai.antigem.data.preferences.BottomNavigation
-import ai.antigem.data.preferences.NavigationChat
 import ai.antigem.data.preferences.NavigationSize
 import ai.antigem.domain.model.Conversation
 import ai.antigem.ui.teams.TeamsNav
@@ -118,7 +117,7 @@ internal fun EmbeddedTabs(active: AppViewMode, modifier: Modifier = Modifier) {
     val selectedChat = if (active == AppViewMode.CHAT && nav.config.chats.isNotEmpty()) {
         val current by nav.conversation.collectAsState()
         val team by TeamsNav.mainChatId.collectAsState()
-        if (team == null) current?.let { NavigationChat.keyFor(it.id) }?.takeIf { it in nav.config.chats } else null
+        if (team == null) current?.let { nav.config.shortcutKey(it.id, it.agent) } else null
     } else null
     val colors = MaterialTheme.colorScheme
     val line = colors.onSurface.copy(alpha = .14f)
