@@ -30,7 +30,7 @@ Bug and crash fixes are always welcome.
 
 ## Before you write code: issue first
 
-1. **Find or open an issue.** Every pull request must be linked to an issue. Search the [issues](https://github.com/antigem/antigem/issues) first. If your idea or bug isn't there, open a new one with the matching template. That includes your own ideas: **open the issue before you write the code**, even if you already have it working.
+1. **Find or open an issue.** Every pull request must be linked to an issue. Search the [issues](https://github.com/antigem/antigem/issues) first. While [feature requests are paused](ISSUE_GUIDE.md#feature-requests-are-paused), open new issues only for bugs or very small changes to existing features. Use the matching template **before you write the code**.
 2. **Claim it.** Comment on the issue that you are working on it. For anything bigger than a small fix, add a short plan: what you will change and where. If someone else already claimed it, talk to them there instead of starting your own. A claim with no progress for 14 days can go to someone else.
 3. **Wait for a maintainer's approval.** A maintainer replies on the issue when the change is wanted and the plan looks right. Only then start the pull request. A clear bug fix (a crash, a wrong result) can start right after you claim it.
 

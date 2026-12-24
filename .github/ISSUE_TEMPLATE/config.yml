@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: 🧩 New feature and integration requests are paused
+    url: https://github.com/antigem/antigem/blob/standalone/ISSUE_GUIDE.md#feature-requests-are-paused
+    about: For the next few months, we’re only accepting bug reports and very small changes to existing features.
   - name: 📋 Read this before you open an issue
     url: https://github.com/antigem/antigem/blob/standalone/ISSUE_GUIDE.md
     about: What every issue needs. Issues that don't follow it are closed without an answer.

@@ -1,12 +1,13 @@
 name: 📝 Something else
-description: Use this ONLY if none of the templates above fit. Issues that belong in another template will be closed.
+description: Only for bugs or very small changes to existing features that don’t fit another form.
 title: ""
 body:
   - type: markdown
     attributes:
       value: |
         ⚠️ **Use this only if you have no other choice.**
-        Bug, crash, install problem, agent / model problem, improvement or new feature? Go back and pick that template instead: issues here that fit one of them will be **closed**.
+        If another form fits your bug or small change, use it instead. Issues that fit another form will be **closed**.
+        [New feature and integration requests are paused](https://github.com/antigem/antigem/blob/standalone/ISSUE_GUIDE.md#feature-requests-are-paused). Please don’t submit them here.
         Questions ("how do I…?") go to the [WhatsApp community](https://chat.whatsapp.com/IGQX8q9zSVV0RarG70sclV).
 
   - type: checkboxes
