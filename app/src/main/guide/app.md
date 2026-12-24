@@ -109,6 +109,10 @@ Check where agents run under Settings → Connections → Where agents run. The 
 To work with an existing PC session, use Settings → Connections → Connect to PC. For terminal-only access, look for Terminal connection. For keyboard layout, extra keys and shortcuts use Settings → Terminal → Keyboard & shortcuts.
 Check Git identity and account sign-in separately. A successful sign-in does not select a repository, branch or commit author. Review the diff before committing, especially when the agent and editor have both modified a file.
 
+## Termux package configuration prompts
+In AntiGem’s built-in Termux environment, an agent or script running `pkg install -y` without terminal input uses dpkg’s default for changed configuration files. If there is no default, it keeps the current file. Explicit configuration choices take precedence.
+To review a configuration change yourself, run the install in **Terminal**. If dpkg asks which version to keep, press Enter to accept the displayed default.
+
 ## Storage Analyzer
 Open Files → Places → Storage Analyzer or Settings → Data & recovery → Storage Analyzer. Check the selected machine before starting. Files → More → Analyze this folder follows the current tab. Pick AntiGem · Termux, Internal storage or a mounted SD card to inspect this phone. Grant All files access when Android asks for shared storage.
 When using Ubuntu, a connected PC or a server, select that host to inspect its storage. Ubuntu skips virtual filesystems and mounted phone folders. PC and server scans start in the host’s home folder. You can also analyze a configured project or workspace. Only unprotected items in the host’s home folder can be removed. If the bridge is outdated, update and restart it on that machine. After switching machines or reconnecting, refresh Files and select the items again.

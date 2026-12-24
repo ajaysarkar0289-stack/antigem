@@ -42,6 +42,12 @@
 
 ## Phase log
 
+### 2026-12-24 · Settings button wrapping
+
+Compared Mangi-11’s pinned Eta [image settings actions](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/screens/imagegen/ImageGenSettingsScreen.kt#L562-L585) (GPLv3). Eta gives two buttons equal widths. AntiGem uses the wrapping layout from Android automation for Settings actions with different label lengths. Each button can use the full line before its own text wraps.
+
+The reported Russian screenshot matches the earlier single-row Accessibility service layout. Added Compose cases for those labels at enlarged text size and for two short actions. Compilation, tests and phone review remain pending.
+
 ### 2026-12-24 · Sidebar icon weight
 
 Compared Mangi-11’s pinned Eta [More button](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/app/AgentAppShell.kt#L443-L456) and [Settings gear](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPaneChrome.kt#L895-L932) (GPLv3). The solid sidebar dock now uses the chat header’s symbol painter and 24 dp icon size for both actions. The 44 dp buttons and 20 dp search close icon retain their sizes. Source only. Phone review pending.
