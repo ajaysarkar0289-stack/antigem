@@ -7,7 +7,17 @@ import ai.antigem.ui.settings.*
 import ai.antigem.ui.settings.components.*
 import ai.antigem.ui.settings.SettingsSection.*
 import ai.antigem.ui.components.AgentLogo
+import ai.antigem.ui.drawer.FilterHeading
+import ai.antigem.ui.drawer.HistoryFilterIcons
+import ai.antigem.ui.drawer.HistorySection
+import ai.antigem.ui.drawer.HistorySource
+import ai.antigem.ui.drawer.SessionMarker
 import ai.antigem.ui.drawer.SessionTitle
+import ai.antigem.ui.drawer.selectedSessionColor
+import ai.antigem.ui.drawer.subtitle
+import ai.antigem.theme.EtaSurface
+import ai.antigem.theme.LocalChatScheme
+import ai.antigem.ui.components.ControlChipsPreview
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import ai.antigem.ui.components.ChatActionIcon
@@ -120,41 +130,57 @@ internal fun ChatNavigationPage(
                 }
             }
         }
-        if (section == CHAT_SIDEBAR) part("sidebarPreview", "preview") {
-            SettingsPreview {
-                val colors = MaterialTheme.colorScheme
-                Column(Modifier.fillMaxWidth().background(colors.surface, RoundedCornerShape(12.dp)).padding(10.dp)) {
-                    Row(Modifier.fillMaxWidth().background(colors.primary.copy(alpha = .10f), RoundedCornerShape(14.dp))
-                        .padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        AgentLogo(AgentKind.CLAUDE, Modifier.size(20.dp), monochrome = ModernUi.monochromeFilters)
-                        Text(L.common.claude, Modifier.weight(1f), fontSize = 14.sp, lineHeight = 19.sp, color = colors.primary)
-                        Icon(Icons.Outlined.Check, null, Modifier.size(19.dp), tint = colors.primary)
-                    }
-                    SessionSample(false)
-                    SessionSample(true)
+        if (section == AGENT_PICKER) part("chips", "switch", "settings.modern.chatChips") {
+            SettingsCardRow {
+                SearchableSetting(SettingsSection.AGENT_PICKER, L.settings.modern.chatChips,
+                    keywords = "composer quick actions reasoning thinking level effort context permissions sliders") {
+                    SettingsSwitch(L.settings.modern.chatChips, ModernUi.controlChips, ModernUi::showControlChips)
                 }
             }
         }
-        if (section == CHAT_SIDEBAR) part("sidebar", "choices", "settings.modern.filterIcons", "settings.modern.markers") {
+        if (section == AGENT_PICKER) part("chipsSample", "preview") {
+            SettingsPreview { EtaSurface(LocalChatScheme.current) { ControlChipsPreview(ModernUi.controlChips) } }
+        }
+        if (section == CHAT_SIDEBAR) part("sidebarPreview", "preview") {
+            SettingsPreview { EtaSurface(LocalChatScheme.current) { SidebarSample() } }
+        }
+        if (section == CHAT_SIDEBAR) part("sidebar", "choices", "settings.modern.filterRow",
+            "settings.modern.chatIcons", "settings.modern.chatNames", "settings.modern.chatProjects", "settings.modern.chatTimes") {
+            val details = ModernUi.details
             SettingsCardRow {
-                SearchableSetting(SettingsSection.CHAT_SIDEBAR, L.settings.modern.filterIcons, keywords = "sidebar agent filters color monochrome black white grayscale logos") {
+                SearchableSetting(SettingsSection.CHAT_SIDEBAR, L.settings.modern.filterRow,
+                    keywords = "quick filters switch agents monochrome icons row all chats") {
+                    SettingsSwitch(L.settings.modern.filterRow, ModernUi.filterRow, ModernUi::showFilterRow)
+                }
+                SettingsRule()
+                SearchableSetting(SettingsSection.CHAT_SIDEBAR, L.settings.modern.chatIcons,
+                    keywords = "sessions history markers logos monochrome black white agent labels") {
+                    SettingsSwitch(L.settings.modern.chatIcons, details.icons, { ModernUi.showDetails(details.copy(icons = it)) })
+                }
+                SettingsRule()
+                SearchableSetting(SettingsSection.CHAT_SIDEBAR, L.settings.modern.chatNames,
+                    keywords = "sessions history markers short names agent labels") {
+                    SettingsSwitch(L.settings.modern.chatNames, details.names, { ModernUi.showDetails(details.copy(names = it)) })
+                }
+                SettingsRule()
+                SearchableSetting(SettingsSection.CHAT_SIDEBAR, L.settings.modern.chatProjects,
+                    keywords = "sessions history folders workspace subtitle") {
+                    SettingsSwitch(L.settings.modern.chatProjects, details.projects, { ModernUi.showDetails(details.copy(projects = it)) })
+                }
+                SettingsRule()
+                SearchableSetting(SettingsSection.CHAT_SIDEBAR, L.settings.modern.chatTimes,
+                    keywords = "sessions history dates timestamps last message updated") {
+                    SettingsSwitch(L.settings.modern.chatTimes, details.times, { ModernUi.showDetails(details.copy(times = it)) })
+                }
+            }
+        }
+        if (section == CHAT_SIDEBAR) part("filterMenu", "choice", "settings.modern.filterIcons") {
+            SettingsCardRow {
+                SearchableSetting(SettingsSection.CHAT_SIDEBAR, L.settings.modern.filterIcons, keywords = "sidebar agent filters dropdown color monochrome black white grayscale logos") {
                     SettingsChoice(
                         L.settings.modern.filterIcons, ModernUi.monochromeFilters,
                         listOf(false to L.settings.modern.color, true to L.settings.modern.mono),
                         ModernUi::useMonochromeFilters
-                    )
-                }
-                SettingsRule()
-                SearchableSetting(SettingsSection.CHAT_SIDEBAR, L.settings.modern.markers, keywords = "sessions drawer history logo icons names hide") {
-                    SettingsChoice(
-                        L.settings.modern.markers, ModernUi.marker,
-                        listOf(
-                            ModernUi.Marker.MONO to L.settings.modern.mono,
-                            ModernUi.Marker.COLOR to L.settings.modern.color,
-                            ModernUi.Marker.NAME to L.settings.modern.names,
-                            ModernUi.Marker.HIDDEN to L.settings.modern.hidden
-                        ), ModernUi::chooseMarker
                     )
                 }
             }
@@ -250,20 +276,43 @@ private fun LinkSettings() {
 }
 
 @Composable
-private fun SessionSample(team: Boolean) {
-    val marker = ModernUi.marker
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        SessionTitle(if (team) L.settings.personal.sampleOther else L.settings.personal.sampleTitle,
-            selected = false, subtitle = when {
-                marker == ModernUi.Marker.HIDDEN -> null
-                team -> L.settings.alpha.minutes(12)
-                else -> L.settings.eta.sampleProject + " · " + L.settings.alpha.minutes(2)
-            })
-        if (team) ai.antigem.ui.drawer.TeamMarker(marker, L.common.teams) { size ->
-            ai.antigem.ui.teams.TeamsEmblemIcon(size)
-        } else ai.antigem.ui.drawer.SessionMarker(marker, L.common.claude) { size, mono ->
-            AgentLogo(AgentKind.CLAUDE, Modifier.size(size), monochrome = mono)
+private fun SidebarSample() {
+    Column(
+        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(14.dp))
+            .padding(horizontal = 12.dp, vertical = 4.dp)
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            FilterHeading(L.drawer.chatHistoryDrawer.allChats, true, Modifier.weight(1f))
+            FilterHeading(L.common.allProjects, false, Modifier.weight(1f))
         }
+        if (ModernUi.filterRow) {
+            HistoryFilterIcons(listOf(HistorySource.All, HistorySource.Agent(AgentKind.AGY),
+                HistorySource.Agent(AgentKind.CLAUDE), HistorySource.Agent(AgentKind.OPENCODE),
+                HistorySource.Agent(AgentKind.CODEX)), HistorySource.All)
+        }
+        HistorySection(L.drawer.chatHistoryDrawer.today, first = true)
+        SessionSample(team = false, selected = true)
+        Spacer(Modifier.height(2.dp))
+        SessionSample(team = true)
+    }
+}
+
+@Composable
+private fun SessionSample(team: Boolean, selected: Boolean = false) {
+    val details = ModernUi.details
+    val minutes = if (team) 12 else 2
+    val time = ai.antigem.ui.drawer.formatRelativeTime(1L, 1L + minutes * 60_000L)
+    Row(Modifier.fillMaxWidth().heightIn(min = 46.dp)
+        .then(if (selected) Modifier.background(selectedSessionColor(), RoundedCornerShape(14.dp)) else Modifier)
+        .padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        SessionTitle(if (team) L.settings.personal.sampleOther else L.settings.personal.sampleTitle,
+            selected, details.subtitle(if (team) null else L.settings.eta.sampleProject, time))
+        if (team) {
+            SessionMarker(details, team = L.teams.drawer.teamLabel)
+            Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
+                Icon(Icons.Outlined.KeyboardArrowDown, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurface)
+            }
+        } else SessionMarker(details, AgentKind.CLAUDE)
     }
 }
 

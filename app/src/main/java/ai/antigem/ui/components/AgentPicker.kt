@@ -44,10 +44,11 @@ import ai.antigem.i18n.L
 import ai.antigem.ui.jarvis.Cyan
 import ai.antigem.ui.jarvis.JarvisBotIcon
 
-/** Only a fresh chat shows the picker. Agent menus take no space in this column. */
+/** Only a fresh chat shows the picker. Optional chips sit below it in the measured footer. */
 @Composable
 internal fun ColumnScope.AgentControls(
     picker: (@Composable () -> Unit)?,
+    allowChips: Boolean,
     controls: @Composable () -> Unit
 ) {
     if (picker != null) {
@@ -55,7 +56,9 @@ internal fun ColumnScope.AgentControls(
             picker()
         }
     }
-    controls()
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalShowControlChips provides (allowChips && ai.antigem.theme.ModernUi.controlChips)
+    ) { controls() }
 }
 
 /**

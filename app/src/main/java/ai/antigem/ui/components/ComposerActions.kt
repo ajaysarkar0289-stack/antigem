@@ -196,7 +196,7 @@ internal fun ComposerButton(
 
 /** Use the space actually left by controls, voice and queue actions, including in a floating window. */
 @Composable
-private fun ComposerModelLabel(name: String, quota: ModelQuota?, familyColor: Color) {
+internal fun ComposerModelLabel(name: String, quota: ModelQuota?, familyColor: Color) {
     val left = quota?.pillRemaining
     val pct = quota?.pillText
     val density = androidx.compose.ui.platform.LocalDensity.current

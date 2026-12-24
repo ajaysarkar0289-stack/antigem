@@ -743,7 +743,12 @@ fun ChatInputBar(
                     QueuedMessagesCard(queuedMessages, onSendQueuedNow, onDeleteQueued)
                 }
             }
-            val gap = if (appQueue != null || queuedMessages.isNotEmpty() || attachments.isNotEmpty()) 8.dp else 14.dp
+            val gap = when {
+                appQueue != null || queuedMessages.isNotEmpty() || attachments.isNotEmpty() -> 8.dp
+                // The 48 dp chip targets already leave 10 dp below their visible pills.
+                !expanded && ai.antigem.theme.ModernUi.controlChips && LocalComposerChoices.current?.controlsButton != null -> 0.dp
+                else -> 14.dp
+            }
             ComposerPanel(
                 modifier = Modifier.fillMaxWidth().weight(1f, fill = expanded)
                     .onSizeChanged { overlays?.inputHeightPx = it.height },

@@ -169,6 +169,49 @@ class NewChatAgentPickerTest {
     }
 
     @Test
+    fun chipsChangeTheSameControlsWithoutOpeningSlidersOrResizingTheEditor() {
+        var show by mutableStateOf(false)
+        var plan by mutableStateOf(false)
+        var effort by mutableStateOf("Low")
+        compose.setContent {
+            ScaledChat(1f) {
+                Column(Modifier.fillMaxSize()) {
+                    androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                    CompositionLocalProvider(LocalShowControlChips provides show) {
+                        AgentControlMenu(AgentKind.CODEX) {
+                            Toggle("Plan", Icons.Outlined.Lightbulb, plan) { plan = it }
+                            Choice("Reasoning", Icons.Outlined.Lightbulb, effort, Color.Gray,
+                                options = listOf("Low", "High"), selected = effort, label = { it },
+                                effortChip = true) { effort = it }
+                        }
+                    }
+                    ChatInputBar(
+                        selectedModel = AiModel("test", "Test"), agent = AgentKind.CODEX,
+                        quota = null, thinkingPreference = ThinkingPreference(), textFieldState = rememberTextFieldState(),
+                        onOpenModelSelector = {}, onOpenThinkingSelector = {}, isStreaming = false,
+                        onSendMessage = {}, onStopStreaming = {}
+                    )
+                }
+            }
+        }
+        val field = compose.onNode(hasSetTextAction())
+        val original = field.fetchSemanticsNode().boundsInRoot
+        compose.onNodeWithText("Plan").assertDoesNotExist()
+        compose.runOnIdle { show = true }
+        compose.onNodeWithContentDescription("Plan").assertIsDisplayed().performClick()
+        compose.runOnIdle { assertTrue(plan) }
+        compose.onNodeWithText("Reasoning · Low").performClick()
+        compose.onNodeWithText("High").assertIsDisplayed().performClick()
+        compose.runOnIdle { assertEquals("High", effort) }
+        compose.onNodeWithText("Reasoning · High").assertIsDisplayed()
+        assertEquals(original, field.fetchSemanticsNode().boundsInRoot)
+        compose.runOnIdle { show = false }
+        compose.onNodeWithText("Plan").assertDoesNotExist()
+        compose.onNodeWithContentDescription("${AgentKind.CODEX.label()} · ${L.common.options}").performClick()
+        compose.onNodeWithText("High").assertIsDisplayed()
+    }
+
+    @Test
     fun controlsStayInComposerAcrossStartupAndPickerChanges() = exerciseStartup(1f)
 
     @Test
@@ -196,7 +239,7 @@ class NewChatAgentPickerTest {
                             modifier = Modifier.testTag("agent-picker")
                         )
                     }
-                    AgentControls(picker = if (freshChat) selector else null) {
+                    AgentControls(picker = if (freshChat) selector else null, allowChips = false) {
                         AgentControlMenu(AgentKind.CODEX) {
                             Toggle("Plan", Icons.Outlined.Lightbulb, plan) { plan = it }
                             Choice(

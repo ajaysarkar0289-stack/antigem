@@ -2427,7 +2427,10 @@ fun ChatScreen(
         }
 
         val showAgentPicker = !inputExpanded && isFreshNewChat && newChatEmpty && voiceCallItems.isEmpty() && !isReadOnlyChat
-        AgentControls(picker = if (showAgentPicker) newChatAgentPicker else null) {
+        AgentControls(
+            picker = if (showAgentPicker) newChatAgentPicker else null,
+            allowChips = !isReadOnlyChat && !inputExpanded
+        ) {
             if (isClaudeChat && !isReadOnlyChat) {
                 ai.antigem.ui.claude.ClaudeControlsStrip(
                     viewModel.claudeBackend,

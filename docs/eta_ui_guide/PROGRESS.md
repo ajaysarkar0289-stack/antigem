@@ -42,6 +42,14 @@
 
 ## Phase log
 
+### 2026-12-24 · Optional chat controls and independent sidebar details
+
+Compared Mangi-11’s pinned Eta [chat footer](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatBody.kt#L1154-L1175), [input glass](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatInputBar.kt#L364-L385) and [pane colors](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPaneChrome.kt#L154-L165) (GPLv3). AntiGem keeps the measured footer fade, taller editor and solid drawer. The optional scrolling pills adapt AntiGem’s earlier ControlChip in ClaudeUiKit.kt before 3831c7b0. They share the sliders menu’s agent options and callbacks.
+
+Both quick rows default off. The direct filters use the existing history source and retain project selection. Session icons are monochrome. Previous short names and icon choices migrate independently of the two new subtitle switches. Settings samples use the chat scheme, real filter and title renderers, chips and a local example of the composer with its solid fallback.
+
+Android source only. Compilation, Settings index generation and tests pending. Added subtitle cases and a Compose chip interaction case. Phone review should cover both windows, switching agents in filtered search, narrow widths, TalkBack, large text, keyboard and attachment changes, context dismissal, disabled effort choices, and scrolling replies behind the chips with effects on and off.
+
 ### 2026-12-23 · Read aloud in Teams
 
 Compared Mangi-11’s pinned Eta [reply actions](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/ChatMessageItem.kt#L894-L925) and [speech button](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/SpeechControls.kt#L838-L851) (GPLv3). Teams keeps AntiGem’s play control visible by the timestamp because Copy and reactions appear only after a tap. The work summary can wrap below the controls. Group, team and side chats share the regular chat player and full-screen reader.
