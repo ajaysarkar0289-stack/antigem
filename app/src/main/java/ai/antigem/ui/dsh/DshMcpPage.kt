@@ -294,7 +294,9 @@ fun DshMcpPage(backend: ai.antigem.data.agent.dsh.DshChatBackend, onOpenRea: () 
         DshMcpPreset(Modifier.searchableSetting(SettingsSection.DSH_PAGE, L.settings.extensions.rea, page = "MCP"),
             L.settings.extensions.rea, L.codex.mcp.reverseEngineeringApkNative, Icons.Outlined.BugReport, null, rea = true),
         DshMcpPreset(Modifier.searchableSetting(SettingsSection.DSH_PAGE, L.codex.mcp.customServer, page = "MCP")
-            .searchTarget(SettingsSection.DSH_PAGE, L.settings.environment.pick, page = "MCP"),
+            .searchTarget(SettingsSection.DSH_PAGE, L.settings.environment.pick, page = "MCP")
+            .searchTarget(SettingsSection.DSH_PAGE, L.settings.environment.bearer, page = "MCP")
+            .searchTarget(SettingsSection.DSH_PAGE, L.settings.environment.headerName, page = "MCP"),
             L.codex.mcp.customServer, L.codex.mcp.anyRemoteHttpOrLocalCommand, Icons.Outlined.Add, DshMcpDraft())
     )
     // REA servers: local servers running the rea-mcp launcher (name → env)
@@ -501,6 +503,9 @@ private fun DshMcpServerDialog(
                         d.headers, { d = d.copy(headers = it) }, label = { Text(L.codex.mcp.headersOnePerLineNameValue) },
                         minLines = 2, modifier = Modifier.fillMaxWidth()
                     )
+                    McpEnvironmentPicker(AgentKind.DSH, d.headers,
+                        Modifier.searchableSetting(SettingsSection.DSH_PAGE, L.settings.environment.pick,
+                            hint = L.settings.environment.pickHint, page = "MCP"), endpoint = d.url) { d = d.copy(headers = it) }
                 } else {
                     OutlinedTextField(
                         d.command, { d = d.copy(command = it) }, label = { Text(L.common.command) }, singleLine = true, modifier = Modifier.fillMaxWidth(),

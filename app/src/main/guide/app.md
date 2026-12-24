@@ -88,8 +88,12 @@ Open Settings → Agents → Environment variables → Add variable. Choose Glob
 Private is on by default. It encrypts the saved value and hides it in Settings. A running program can read its variables and may pass them to child processes. To change a private value, enter a replacement. Leave it blank to keep it private and unchanged.
 
 ## Use a saved variable in an MCP server
-Open the agent’s MCP servers page and add or edit a local command (Stdio) server. Under Environment, tap Use saved variable. Choose a name and review the line before saving. Copying from another agent asks for confirmation. Remove an existing line first to replace it.
-The picker disables private entries because MCP settings would save a plain-text copy. Public copies stay in the server configuration even if you change, delete or mark the original private. Update those copies separately. HTTP servers use their own authentication settings.
+Open the agent’s MCP servers page on this phone and tap **Use saved variable** in the server editor. Private entries are locked because saving the server creates a plain-text copy. Copying from another agent asks for confirmation.
+- For Stdio, choose a variable under Environment to add its name and value.
+- For SSE or HTTP, enter the server URL first. Under Headers, choose a variable and select Authorization, X-API-Key or enter a custom Header name. For Authorization, leave Add Bearer prefix on if the server expects a bearer token. Check the destination before tapping Copy into form.
+- In Antigravity’s Raw editor, start with a valid JSON server object. A nonempty `serverUrl` puts the value in `headers`. A command server uses `env`. Review the result before saving.
+
+Changing, deleting or making the original variable private leaves saved MCP copies unchanged. To refresh a copy, choose the variable again, select the same header if applicable, tap Replace and save the server. To remove a copy, delete its line or JSON entry and save. Repeat for every server that uses it.
 
 ## When environment changes take effect
 Running processes keep their old values. Open a new terminal, start a new run or restart the affected agent. For an MCP server, first update the copied value in its configuration and save. Restart the MCP server if it still uses the old value.

@@ -42,6 +42,8 @@
 
 ## 2026-12-24 · 8.8–8.9 · Environment variables and MCP
 
+- Extended the saved-variable picker to SSE and HTTP headers and Antigravity’s Raw JSON. The dialog uses a single-line header name, quick choices and the shared switch. It identifies the destination host and requires confirmation for replacement. Private entries remain disabled. Header and JSON regression tests added, execution and phone review pending.
+- Add variable and Edit variable now open Scope in the dialog’s own window, following the existing Settings diagram picker. Phone review of popup placement with the keyboard open is pending.
 - Compared the pinned Eta `ui/components/SettingsTextField.kt` secret field (Mangi-11/Eta, `0fbbd4b`). AntiGem uses the shared Settings cards, scope choice and switch, with a secure dialog and a blank replacement field for saved private values. The MCP picker shows names by scope and explains unavailable entries without loading their secrets.
 - Settings → Agents → Environment variables covers the phone’s Termux and Ubuntu chroot sessions. Local command editors copy ordinary values into their existing forms. Check private entries, duplicate names, Back, search, scope changes and large type on a phone. Compilation and test execution pending.
 

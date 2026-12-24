@@ -178,7 +178,9 @@ fun OpenCodeMcpPage(backend: OpenCodeChatBackend, onOpenRea: () -> Unit = {}, on
         OpenCodeMcpPreset(Modifier.searchableSetting(SettingsSection.OPENCODE_PAGE, L.settings.extensions.rea, page = "MCP"),
             L.settings.extensions.rea, L.opencode.mcp.reverseEngineeringApkNative, Icons.Outlined.BugReport, null),
         OpenCodeMcpPreset(Modifier.searchableSetting(SettingsSection.OPENCODE_PAGE, L.opencode.mcp.customServer, page = "MCP")
-            .searchTarget(SettingsSection.OPENCODE_PAGE, L.settings.environment.pick, page = "MCP"),
+            .searchTarget(SettingsSection.OPENCODE_PAGE, L.settings.environment.pick, page = "MCP")
+            .searchTarget(SettingsSection.OPENCODE_PAGE, L.settings.environment.bearer, page = "MCP")
+            .searchTarget(SettingsSection.OPENCODE_PAGE, L.settings.environment.headerName, page = "MCP"),
             L.opencode.mcp.customServer, L.opencode.mcp.anyRemoteHttpOrLocalCommand, Icons.Outlined.Add, McpDraft())
     ).filterNotNull()
     // REA servers: local servers running the rea-mcp launcher (name → env)
@@ -371,6 +373,9 @@ private fun McpServerDialog(initial: McpDraft, onDismiss: () -> Unit, onSave: (M
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(d.headers, { d = d.copy(headers = it) }, label = { Text(L.opencode.mcp.headersOnePerLineNameValue) },
                         minLines = 2, modifier = Modifier.fillMaxWidth())
+                    McpEnvironmentPicker(AgentKind.OPENCODE, d.headers,
+                        Modifier.searchableSetting(SettingsSection.OPENCODE_PAGE, L.settings.environment.pick,
+                            hint = L.settings.environment.pickHint, page = "MCP"), endpoint = d.url) { d = d.copy(headers = it) }
                 } else {
                     OutlinedTextField(d.command, { d = d.copy(command = it) }, label = { Text(L.common.command) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                         placeholder = { Text("npx -y @modelcontextprotocol/server-filesystem ~/projects") })

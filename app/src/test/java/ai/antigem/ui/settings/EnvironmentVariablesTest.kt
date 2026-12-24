@@ -3,6 +3,9 @@ package ai.antigem.ui.settings
 import ai.antigem.data.local.LaunchEnvironment
 import ai.antigem.data.local.LaunchEnvironment.Entry
 import ai.antigem.data.local.LaunchEnvironment.GLOBAL
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -12,6 +15,45 @@ class EnvironmentVariablesTest {
         val record = Entry("CLAUDE", "TOKEN", true, "unreadable")
         assertNull(record.publicValue)
         assertNull(appendMcpVariable("", record))
+        assertNull(McpVariableDraft.parse("", "https://example.org")!!.insert(record, "X-API-Key"))
+        assertNull(McpVariableDraft.parse("""{"command":"tool"}""", raw = true)!!.insert(record))
+        assertNull(McpVariableDraft.parse("""{"serverUrl":"https://example.org"}""", raw = true)!!
+            .insert(record, "Authorization", bearer = true))
+    }
+
+    @Test fun headerCopyRequiresConfirmationToReplaceAndPreservesOtherLines() {
+        val value = Entry(GLOBAL, "TOKEN", false, "a:b=c")
+        val draft = McpVariableDraft.parse("authorization: old\nX-Other: keep", "https://example.org")!!
+        assertNull(draft.insert(value, "Authorization", bearer = true))
+        assertEquals("Authorization: Bearer a:b=c\nX-Other: keep",
+            draft.insert(value, "Authorization", bearer = true, replace = true))
+        assertEquals("authorization: old\nX-Other: keep\nX-API-Key: a:b=c", draft.insert(value, "X-API-Key"))
+        assertNull(draft.insert(value, "X-Device-ID"))
+        assertNull(draft.insert(value, "X-Name\r\nInjected"))
+        assertNull(draft.insert(Entry(GLOBAL, "TOKEN", false, "value\r\nInjected"), "X-API-Key"))
+        assertEquals("Authorization: Bearer token", McpVariableDraft.parse("", "")!!
+            .insert(Entry(GLOBAL, "TOKEN", false, "Bearer token"), "Authorization", bearer = true))
+    }
+
+    @Test fun rawCopyUsesTheTransportAndEscapesValues() {
+        val value = Entry(GLOBAL, "TOKEN", false, "a\"b\\c")
+        val raw = """{"serverUrl":"https://example.org","headers":{"X-Other":"keep"},"disabled":true}"""
+        val draft = McpVariableDraft.parse(raw, raw = true)!!
+        assertTrue(draft.headers)
+        val server = Json.parseToJsonElement(draft.insert(value, "X-Custom")!!).jsonObject
+        val headers = server.getValue("headers").jsonObject
+        assertEquals(value.publicValue, headers.getValue("X-Custom").jsonPrimitive.content)
+        assertEquals("keep", headers.getValue("X-Other").jsonPrimitive.content)
+        assertEquals("true", server.getValue("disabled").jsonPrimitive.content)
+        assertFalse("env" in server)
+
+        val local = McpVariableDraft.parse("""{"command":"tool","env":{"TOKEN":"old"}}""", raw = true)!!
+        assertNull(local.insert(value))
+        val updated = Json.parseToJsonElement(local.insert(value, replace = true)!!).jsonObject
+        assertEquals(value.publicValue, updated.getValue("env").jsonObject.getValue("TOKEN").jsonPrimitive.content)
+        assertNull(McpVariableDraft.parse("{", raw = true))
+        assertNull(McpVariableDraft.parse("""{"serverUrl":"https://example.org","headers":[]}""", raw = true))
+        assertNull(McpVariableDraft.parse("""{"env":"wrong type"}""", raw = true))
     }
 
     @Test fun mcpCopyPreservesTheDraftAndEqualsSigns() {

@@ -181,7 +181,9 @@ fun CodexMcpPage(backend: CodexChatBackend, onOpenRea: () -> Unit = {}, onOpenRe
         CodexMcpPreset(Modifier.searchableSetting(SettingsSection.CODEX_PAGE, L.settings.extensions.rea, page = "MCP"),
             L.settings.extensions.rea, L.codex.mcp.reverseEngineeringApkNative, Icons.Outlined.BugReport, null),
         CodexMcpPreset(Modifier.searchableSetting(SettingsSection.CODEX_PAGE, L.codex.mcp.customServer, page = "MCP")
-            .searchTarget(SettingsSection.CODEX_PAGE, L.settings.environment.pick, page = "MCP"),
+            .searchTarget(SettingsSection.CODEX_PAGE, L.settings.environment.pick, page = "MCP")
+            .searchTarget(SettingsSection.CODEX_PAGE, L.settings.environment.bearer, page = "MCP")
+            .searchTarget(SettingsSection.CODEX_PAGE, L.settings.environment.headerName, page = "MCP"),
             L.codex.mcp.customServer, L.codex.mcp.anyRemoteHttpOrLocalCommand, Icons.Outlined.Add, McpDraft())
     ).filterNotNull()
     // REA servers: local servers running the rea-mcp launcher (name → env)
@@ -378,6 +380,9 @@ private fun McpServerDialog(initial: McpDraft, onDismiss: () -> Unit, onSave: (M
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(d.headers, { d = d.copy(headers = it) }, label = { Text(L.codex.mcp.headersOnePerLineNameValue) },
                         minLines = 2, modifier = Modifier.fillMaxWidth())
+                    McpEnvironmentPicker(AgentKind.CODEX, d.headers,
+                        Modifier.searchableSetting(SettingsSection.CODEX_PAGE, L.settings.environment.pick,
+                            hint = L.settings.environment.pickHint, page = "MCP"), endpoint = d.url) { d = d.copy(headers = it) }
                 } else {
                     OutlinedTextField(d.command, { d = d.copy(command = it) }, label = { Text(L.common.command) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                         placeholder = { Text("npx -y @modelcontextprotocol/server-filesystem ~/projects") })

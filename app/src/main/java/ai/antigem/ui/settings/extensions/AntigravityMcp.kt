@@ -126,7 +126,9 @@ internal fun AntigravityMcp(
                     onClick = { showReaDialog = true },
                     added = mcpServers.any { it.spec?.serverUrl.isNullOrBlank() && ai.antigem.data.rea.ReaManager.isReaCommand(it.spec?.command) }),
                 McpPreset(Modifier.searchableSetting(SettingsSection.MCP, L.codex.mcp.customServer)
-                    .searchTarget(SettingsSection.MCP, L.settings.environment.pick),
+                    .searchTarget(SettingsSection.MCP, L.settings.environment.pick)
+                    .searchTarget(SettingsSection.MCP, L.settings.environment.bearer)
+                    .searchTarget(SettingsSection.MCP, L.settings.environment.headerName),
                     L.codex.mcp.customServer, L.codex.mcp.anyRemoteHttpOrLocalCommand, Icons.Outlined.Add, null)
             ).filterNotNull()
             McpPresets(presets, mcpServers.size, serverList, L.settings.dialog.quickPresetsTemplates,

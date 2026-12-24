@@ -352,6 +352,12 @@ internal fun AddEditMcpServerDialog(
                             maxLines = 14,
                             modifier = Modifier.fillMaxWidth()
                         )
+                        McpEnvironmentPicker(AgentKind.AGY, rawJsonText,
+                            Modifier.searchableSetting(SettingsSection.MCP, L.settings.environment.pick,
+                                hint = L.settings.environment.pickHint), raw = true) {
+                            rawJsonText = it
+                            validationError = null
+                        }
                     }
                 } else if (mode == McpEditMode.STDIO) {
                     // Command
@@ -432,6 +438,12 @@ internal fun AddEditMcpServerDialog(
                         },
                         modifier = Modifier.fillMaxWidth()
                     )
+                    McpEnvironmentPicker(AgentKind.AGY, headersText,
+                        Modifier.searchableSetting(SettingsSection.MCP, L.settings.environment.pick,
+                            hint = L.settings.environment.pickHint), endpoint = serverUrl) {
+                        headersText = it
+                        validationError = null
+                    }
                 }
 
                 if (validationError != null) {

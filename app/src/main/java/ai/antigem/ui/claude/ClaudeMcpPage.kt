@@ -194,7 +194,9 @@ internal fun ClaudeMcpPage(deps: ClaudeSettingsDeps, onOpenRea: () -> Unit, onOp
         ClaudeMcpPreset(Modifier.searchableSetting(SettingsSection.CLAUDE_PAGE, L.settings.extensions.rea, page = "MCP"),
             L.settings.extensions.rea, L.claude.settings.reverseEngineeringApkNative, Icons.Outlined.BugReport, null) +
         ClaudeMcpPreset(Modifier.searchableSetting(SettingsSection.CLAUDE_PAGE, L.claude.settings.customServer, page = "MCP")
-            .searchTarget(SettingsSection.CLAUDE_PAGE, L.settings.environment.pick, page = "MCP"),
+            .searchTarget(SettingsSection.CLAUDE_PAGE, L.settings.environment.pick, page = "MCP")
+            .searchTarget(SettingsSection.CLAUDE_PAGE, L.settings.environment.bearer, page = "MCP")
+            .searchTarget(SettingsSection.CLAUDE_PAGE, L.settings.environment.headerName, page = "MCP"),
             L.claude.settings.customServer, L.claude.settings.anyStdioHttpOrSseServer, Icons.Outlined.Add, null)
     ClaudeCard {
         ai.antigem.ui.settings.McpPresets(tiles, servers.size, serverList, L.common.quickPresets,
@@ -508,6 +510,9 @@ private fun AddMcpDialog(
                         readOnly = editDeviceId, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(headers, { headers = it }, label = { Text(L.claude.settings.headersNameValuePerLine) }, minLines = 2,
                         readOnly = editDeviceId, modifier = Modifier.fillMaxWidth())
+                    if (!editDeviceId) McpEnvironmentPicker(AgentKind.CLAUDE, headers,
+                        Modifier.searchableSetting(SettingsSection.CLAUDE_PAGE, L.settings.environment.pick,
+                            hint = L.settings.environment.pickHint, page = "MCP"), endpoint = url) { headers = it }
                 }
             }
         },

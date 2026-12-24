@@ -4,6 +4,7 @@ import ai.antigem.data.local.LaunchEnvironment
 import ai.antigem.data.local.LaunchEnvironment.Entry
 import ai.antigem.data.local.chroot.ChrootManager
 import ai.antigem.i18n.L
+import ai.antigem.ui.components.LocalChatOverlays
 import ai.antigem.ui.settings.SettingsSection
 import ai.antigem.ui.settings.components.*
 import ai.antigem.ui.settings.home.DirectoryLinks
@@ -171,7 +172,10 @@ private fun EnvironmentEditor(
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 SearchableSetting(SettingsSection.ENVIRONMENT, L.settings.environment.scope, keywords = "global per agent") {
-                    SettingsChoice(L.settings.environment.scope, scope, scopes) { if (!saving) scope = it }
+                    // Anchor the popup to this dialog's window. The Settings overlay is behind it.
+                    CompositionLocalProvider(LocalChatOverlays provides null) {
+                        SettingsChoice(L.settings.environment.scope, scope, scopes) { if (!saving) scope = it }
+                    }
                 }
                 OutlinedTextField(
                     name, { name = it }, enabled = !saving, singleLine = true,
