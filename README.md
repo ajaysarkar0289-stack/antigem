@@ -14,7 +14,7 @@
 [![Releases](https://img.shields.io/github/v/release/antigem/antigem?style=flat-square&label=Download)](https://github.com/antigem/antigem/releases)
 [![Total GitHub release downloads](https://img.shields.io/github/downloads/antigem/antigem/total?style=flat-square&label=Downloads&color=blue)](#github-downloads)
 
-[Download](https://github.com/antigem/antigem/releases) · [Website](https://antigem.github.io/) · [Docs & guides](https://antigem.github.io/docs/) · [Changelog](CHANGELOG.md) · [AntiGem for PC](https://github.com/antigem/antigem_for_pc) · [Plugin SDK](extension_docs/README.md) · [Discord](https://discord.gg/pJvvTDTc6G) · [WhatsApp community](https://chat.whatsapp.com/IGQX8q9zSVV0RarG70sclV) · [Donate](https://buymemomo.com/antigem)
+[Download](https://github.com/antigem/antigem/releases) · [App guide](app-guide/README.md) · [Website](https://antigem.github.io/) · [Docs & guides](https://antigem.github.io/docs/) · [Changelog](CHANGELOG.md) · [AntiGem for PC](https://github.com/antigem/antigem_for_pc) · [Plugin SDK](extension_docs/README.md) · [Discord](https://discord.gg/pJvvTDTc6G) · [WhatsApp community](https://chat.whatsapp.com/IGQX8q9zSVV0RarG70sclV) · [Donate](https://buymemomo.com/antigem)
 
 <br>
 
@@ -86,7 +86,9 @@ A full tour on a real phone: launch, chats, settings and themes, then Claude Cod
 
 ## What you get
 
-A short tour of everything in the app. Every title opens its full guide on the [website](https://antigem.github.io/docs/). For AI tools, the whole documentation is also one text file: [llms-full.txt](https://antigem.github.io/llms-full.txt) (index: [llms.txt](https://antigem.github.io/llms.txt)).
+**Looking for a setting or trying to do something in AntiGem?** Open the [built-in app guide](app-guide/README.md) or ask `/antigem` in chat. The repository includes the same Markdown the app uses for exact Settings paths, shortcuts and troubleshooting. Choose the guide for your release channel.
+
+Each title below opens a longer guide on the [website](https://antigem.github.io/docs/). AI assistants can also read the website documentation in [llms-full.txt](https://antigem.github.io/llms-full.txt) or browse its [index](https://antigem.github.io/llms.txt).
 
 ### Five coding agents
 
