@@ -115,6 +115,12 @@ Settings → Extensions → Agent tools groups shortcuts by enabled agent. Use i
 “Where do I change the icons above chat?” Open Settings → Chat & navigation → Header shortcuts. To change the floating handles instead, open Navigation pills in that same category.
 “Why is Thinking missing?” Check the model and agent first. Compatible controls can be called Thinking or Effort. Check the sliders menu, then look for a model that supports the desired option.
 
+## Startup commands
+Open Settings → Terminal → Startup commands → Add command, or tap Edit on an existing command. Check where new tabs open. Enter the command as you would type it in Terminal and optionally name the tab. Set Start after (seconds), leave Run on startup on and tap Save. Use environment variables for secrets. Commands follow the current terminal connection, including SSH.
+Each delay counts from the next fresh app launch. The default is 3 seconds. Enter 0 to open a tab immediately. With delays of 3 and 10 seconds, the second tab is due 10 seconds after startup. Shell setup or SSH can take additional time.
+Each enabled command gets its own interactive tab. Returning to the app or rotating the phone does not start another copy. Open Terminal to see the output, answer a prompt or press Ctrl+C. Turning a command off or deleting it leaves an open tab alone.
+An SSH startup tab can survive in tmux. AntiGem reconnects to an existing tab without sending the command again. Close that tab in Terminal to allow a fresh run on the next start.
+
 ## Files, IDE, terminal and Run
 Use Files to browse folders and the IDE to edit a project, search files and review Git changes. Save editor buffers before comparing them with on-disk results. Run keeps a folder's commands and output together. For an interactive shell use Terminal.
 Check where agents run under Settings → Connections → Where agents run. The phone's Termux environment, an Ubuntu chroot, a connected PC and a remote server can have different home directories, packages and file paths. The terminal connection can also differ from the chat host. Installing a tool on one machine does not install it on another.

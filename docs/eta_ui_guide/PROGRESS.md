@@ -35,6 +35,11 @@
 
 [Alpha onboarding](#2026-12-16--alpha-onboarding) and the [first-launch warning](#2026-12-17--alpha-onboarding--first-launch-warning) are separate changes. Source changes only, awaiting authorized verification.
 
+## 2026-12-24 · 8.7 · Terminal startup commands
+
+- Compared the pinned Eta `ui/components/SettingsTextField.kt` single-line editor (Mangi-11/Eta, `0fbbd4b`). AntiGem keeps the shared Settings card, terminal destination, single-line command draft, per-command switch and discard confirmation. Visiting this page never launches a command.
+- Each entry has a numeric Start after (seconds) field and a timing summary. Delays share the first visible launch as their starting point. Existing entries default to three seconds. Zero requests an immediate tab. SSH restores marked tmux tabs without replay. Compilation, unit tests and phone review of launch timing, SSH, chroot, keyboard and navigation remain pending.
+
 ## 2026-12-24 · 8.8–8.9 · Environment variables and MCP
 
 - Compared the pinned Eta `ui/components/SettingsTextField.kt` secret field (Mangi-11/Eta, `0fbbd4b`). AntiGem uses the shared Settings cards, scope choice and switch, with a secure dialog and a blank replacement field for saved private values. The MCP picker shows names by scope and explains unavailable entries without loading their secrets.

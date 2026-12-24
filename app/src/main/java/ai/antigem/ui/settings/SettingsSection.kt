@@ -111,6 +111,7 @@ enum class SettingsSection(private val titleText: () -> String, private val subt
     TERMINAL({ L.common.terminal }, { L.settings.dialog.fontCursorAndColorsAndSsh }),
     TERMINAL_CONNECTION({ L.settings.connections.terminal }, { L.settings.dialog.useTerminalViaSsh }),
     TERMINAL_TEXT({ L.settings.terminal.text }, { L.settings.terminal.textHint }),
+    TERMINAL_STARTUP({ L.settings.startup.title }, { L.settings.startup.hint }),
     TERMINAL_SESSIONS({ L.settings.terminal.sessions }, { L.settings.terminal.sessionsHint }),
     TERMINAL_KEYBOARD({ L.settings.terminal.keyboard }, { L.settings.terminal.keyboardHint }),
     TERMINAL_KEYS({ L.settings.extraKeys.extraKeysAndShortcuts }, { L.settings.extraKeys.theKeysAboveTheKeyboardAnd }),
@@ -282,7 +283,7 @@ enum class SettingsSection(private val titleText: () -> String, private val subt
         PLUGIN_AUTHORS -> PLUGIN_REPOSITORIES
         FILE_PICKER, PROJECT_CHECKPOINTS, BACKUPS, DATA_PROTECTION -> DATA_RECOVERY
         ABOUT, UPDATES, TROUBLESHOOT, DONATE -> ABOUT_HELP
-        TERMINAL_CONNECTION, TERMINAL_TEXT, TERMINAL_SESSIONS, TERMINAL_KEYBOARD,
+        TERMINAL_CONNECTION, TERMINAL_TEXT, TERMINAL_STARTUP, TERMINAL_SESSIONS, TERMINAL_KEYBOARD,
         TERMINAL_GESTURES, TERMINAL_LINUX -> TERMINAL
         TERMINAL_KEYS -> TERMINAL_KEYBOARD
         TERMUX_SUPPORT -> TERMINAL_LINUX
