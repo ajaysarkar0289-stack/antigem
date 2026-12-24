@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       app_id:
-        description: 'Exact 10 ASCII chars incl. dots (e.g. io.mycoder)'
+        description: 'Exact 10 ASCII chars incl. dots (e.g. ai.reagent)'
         required: true
-        default: 'io.mycoder'
+        default: 'ai.reagent'
       app_name:
         description: 'App display name (spaces allowed)'
         required: true
-        default: 'My Coder'
+        default: 'Mobile Rea Ai Agent'
       build_variant:
         description: 'debug or release'
         required: true
@@ -26,10 +26,11 @@ jobs:
           submodules: recursive
 
       - name: Validate 10-char app_id
+        env:
+          APP_ID: ${{ github.event.inputs.app_id }}
         run: |
-          ID="${{ github.event.inputs.app_id }}"
-          LEN=${#ID}
-          echo "app_id=$ID (len=$LEN)"
+          LEN=${#APP_ID}
+          echo "app_id=$APP_ID (len=$LEN)"
           if [ "$LEN" -ne 10 ]; then
             echo "ERROR: app_id MUST be exactly 10 ASCII characters (including dots)."
             exit 1
@@ -47,19 +48,24 @@ jobs:
           go-version: '>=1.26.5'
 
       - name: Set up Android SDK & NDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: 'platforms;android-37 ndk;27.1.12297006'
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-37" "ndk;27.1.12297006"
 
       - name: Make gradlew executable
         run: chmod +x gradlew
 
       - name: Build Custom APK (arm64)
+        env:
+          APP_ID: ${{ github.event.inputs.app_id }}
+          APP_NAME: ${{ github.event.inputs.app_name }}
+          BUILD_VARIANT: ${{ github.event.inputs.build_variant }}
         run: |
-          if [ "${{ github.event.inputs.build_variant }}" = "release" ]; then
-            ./gradlew :app:assembleRelease -Pchroot=true -PappId="${{ github.event.inputs.app_id }}" -PappName="${{ github.event.inputs.app_name }}"
+          if [ "$BUILD_VARIANT" = "release" ]; then
+            ./gradlew :app:assembleRelease -Pchroot=true -PappId="$APP_ID" -PappName="$APP_NAME"
           else
-            ./gradlew :app:assembleDebug -PappId="${{ github.event.inputs.app_id }}" -PappName="${{ github.event.inputs.app_name }}"
+            ./gradlew :app:assembleDebug -PappId="$APP_ID" -PappName="$APP_NAME"
           fi
 
       - name: Upload APK artifact
