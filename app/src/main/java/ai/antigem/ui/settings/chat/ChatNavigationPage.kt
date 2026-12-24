@@ -7,6 +7,11 @@ import ai.antigem.ui.settings.*
 import ai.antigem.ui.settings.components.*
 import ai.antigem.ui.settings.SettingsSection.*
 import ai.antigem.ui.components.AgentLogo
+import ai.antigem.ui.components.AgentIconRow
+import ai.antigem.ui.components.CompactAgentPickerSample
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.text.font.FontWeight
 import ai.antigem.ui.drawer.FilterHeading
 import ai.antigem.ui.drawer.HistoryFilterIcons
 import ai.antigem.ui.drawer.HistorySection
@@ -107,26 +112,23 @@ internal fun ChatNavigationPage(
         if (section == CHAT_HEADER) part("headerSample", "preview") {
             SettingsPreview { HeaderSample(chatHeaderItems, floating, telemetry) }
         }
-        if (section == AGENT_PICKER) part("picker", "choices", "settings.modern.picker") {
-            SearchableSetting(SettingsSection.AGENT_PICKER, L.settings.modern.picker, keywords = "compact switch agents icon row") {
-                SettingsCardRow {
-                    listOf(true, false).forEach { compact ->
-                        if (!compact) SettingsRule()
-                        VisualChoice(if (compact) L.settings.modern.compact else L.settings.modern.row,
-                            ModernUi.compact == compact, { ModernUi.useCompactPicker(compact) }) {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Icon(Icons.Outlined.Menu, null, Modifier.size(18.dp))
-                                AgentLogo(AgentKind.CLAUDE, Modifier.size(20.dp))
-                                if (compact) {
-                                    Text(L.common.claude, style = MaterialTheme.typography.labelSmall)
-                                    Icon(Icons.Outlined.KeyboardArrowDown, null, Modifier.size(16.dp))
-                                } else {
-                                    Icon(Icons.Outlined.Check, null, Modifier.size(16.dp))
-                                    AgentLogo(AgentKind.CODEX, Modifier.size(20.dp))
-                                }
-                            }
-                        }
+        if (section == AGENT_PICKER) part("picker", "choices", "settings.modern.picker", "settings.modern.pickerColors") {
+            SettingsCardRow {
+                SearchableSetting(SettingsSection.AGENT_PICKER, L.settings.modern.picker, keywords = "compact switch agents icon row") {
+                    Column(Modifier.fillMaxWidth().selectableGroup()) {
+                        AgentPickerChoice(compact = true)
+                        SettingsRule()
+                        AgentPickerChoice(compact = false)
                     }
+                }
+                SettingsRule()
+                SearchableSetting(SettingsSection.AGENT_PICKER, L.settings.modern.pickerColors,
+                    keywords = "new chat agent picker icon row logos monochrome color black white grayscale") {
+                    SettingsChoice(
+                        L.settings.modern.pickerColors, ModernUi.monochromePicker,
+                        listOf(true to L.settings.modern.mono, false to L.settings.modern.color),
+                        ModernUi::useMonochromePicker
+                    )
                 }
             }
         }
@@ -269,6 +271,42 @@ private fun LinkSettings() {
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+/** Both examples stay visible so the row color can be previewed before changing layouts. */
+@Composable
+private fun AgentPickerChoice(compact: Boolean) {
+    val selected = ModernUi.compact == compact
+    val label = if (compact) L.settings.modern.compact else L.settings.modern.row
+    Column(
+        Modifier.fillMaxWidth().settingsFocusRing()
+            .selectable(selected, role = Role.RadioButton) { ModernUi.useCompactPicker(compact) }
+            .padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+    ) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(label, Modifier.weight(1f), fontSize = 16.sp, lineHeight = 21.sp, fontWeight = FontWeight.Medium)
+            RadioButton(selected, onClick = null)
+        }
+        EtaSurface(LocalChatScheme.current) {
+            Box(
+                Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface, RoundedCornerShape(14.dp))
+                    .padding(vertical = 6.dp).clearAndSetSemantics {},
+                contentAlignment = Alignment.Center
+            ) {
+                if (compact) {
+                    CompactAgentPickerSample(AgentKind.CLAUDE)
+                } else {
+                    val agents = listOf(AgentKind.AGY, AgentKind.CLAUDE, AgentKind.OPENCODE, AgentKind.CODEX)
+                    AgentIconRow(
+                        visibleAgents = agents,
+                        selected = AgentKind.CLAUDE,
+                        monochrome = ModernUi.monochromePicker,
+                        statusColors = agents.associateWith { ai.antigem.theme.AppColors.success }
+                    )
                 }
             }
         }

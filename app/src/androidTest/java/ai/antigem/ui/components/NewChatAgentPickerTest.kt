@@ -22,6 +22,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
@@ -125,6 +126,61 @@ class NewChatAgentPickerTest {
         }
         compose.runOnIdle { assertEquals(listOf(AgentKind.CLAUDE), switches) }
         compose.onNodeWithText(AgentKind.CODEX.label()).assertDoesNotExist()
+    }
+
+    @Test
+    fun newDraftKeepsPickerAndFooterStillWhileAgentControlsLoad() {
+        var agent by mutableStateOf(AgentKind.CODEX)
+        var ready by mutableStateOf(true)
+        var mono by mutableStateOf(true)
+        val heights = mutableListOf<Int>()
+        compose.setContent {
+            MaterialTheme {
+                ChatWindow(true, false, agent.name, agent) {
+                    Column(Modifier.fillMaxSize()) {
+                        androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                        ChatInputBar(
+                            selectedModel = AiModel("test", "Test"), agent = agent,
+                            quota = null, thinkingPreference = ThinkingPreference(),
+                            textFieldState = rememberTextFieldState(),
+                            onOpenModelSelector = {}, onOpenThinkingSelector = {},
+                            isStreaming = false, onSendMessage = {}, onStopStreaming = {},
+                            modifier = Modifier.onSizeChanged { heights.add(it.height) },
+                            showControlChips = true,
+                            accessories = {
+                                AgentControls(picker = {
+                                    AgentIconRow(
+                                        listOf(AgentKind.CLAUDE, AgentKind.CODEX), agent, mono,
+                                        Modifier.testTag("draft-picker"),
+                                        onSelect = { ready = false; agent = it }
+                                    )
+                                }) {
+                                    if (ready) AgentControlMenu(agent) {
+                                        Toggle("Thinking", Icons.Outlined.Lightbulb, true) {}
+                                    }
+                                }
+                            }
+                        )
+                    }
+                }
+            }
+        }
+        val picker = compose.onNodeWithTag("draft-picker")
+        val bounds = picker.assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val initialHeight = compose.runOnIdle { heights.last().also { heights.clear() } }
+        for (next in listOf(AgentKind.CLAUDE, AgentKind.CODEX)) {
+            compose.onNodeWithContentDescription(next.label()).performClick()
+            compose.onNodeWithText("Thinking").assertDoesNotExist()
+            assertEquals(bounds, picker.fetchSemanticsNode().boundsInRoot)
+            compose.runOnIdle {
+                assertEquals(next, agent)
+                ready = true
+                mono = false
+            }
+            compose.onNodeWithText("Thinking").assertIsDisplayed()
+            assertEquals(bounds, picker.fetchSemanticsNode().boundsInRoot)
+            compose.runOnIdle { assertTrue("Footer heights: $heights", heights.all { it == initialHeight }) }
+        }
     }
 
     @Test
@@ -239,7 +295,7 @@ class NewChatAgentPickerTest {
                             modifier = Modifier.testTag("agent-picker")
                         )
                     }
-                    AgentControls(picker = if (freshChat) selector else null, allowChips = false) {
+                    AgentControls(picker = if (freshChat) selector else null) {
                         AgentControlMenu(AgentKind.CODEX) {
                             Toggle("Plan", Icons.Outlined.Lightbulb, plan) { plan = it }
                             Choice(

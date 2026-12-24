@@ -69,6 +69,8 @@ internal object ModernUi {
         private set
     var monochromeFilters by mutableStateOf(false)
         private set
+    var monochromePicker by mutableStateOf(true)
+        private set
     var compact by mutableStateOf(true)
         private set
     var economical = false
@@ -105,6 +107,7 @@ internal object ModernUi {
         filterRow = prefs.getBoolean("history_filter_row", false)
         controlChips = prefs.getBoolean("chat_control_chips", false)
         monochromeFilters = prefs.getBoolean("chat_monochrome_filters", false)
+        monochromePicker = prefs.getBoolean("chat_monochrome_picker", true)
         compact = prefs.getBoolean("chat_compact_agents", true)
     }
 
@@ -152,6 +155,11 @@ internal object ModernUi {
     fun useMonochromeFilters(value: Boolean) {
         monochromeFilters = value
         prefs.edit().putBoolean("chat_monochrome_filters", value).apply()
+    }
+
+    fun useMonochromePicker(value: Boolean) {
+        monochromePicker = value
+        prefs.edit().putBoolean("chat_monochrome_picker", value).apply()
     }
 
     fun useCompactPicker(value: Boolean) {

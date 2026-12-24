@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 internal val LocalShowControlChips = compositionLocalOf { false }
+internal val ControlChipHeight = 48.dp
 
 // Keep the sliders menu's order intact. Direct controls put frequently changed values first.
 internal enum class ChipOrder { Effort, Toggle, Context, Mode, Extra }
@@ -98,7 +99,7 @@ internal fun AgentControlChip(
         else -> Modifier.clickable(role = Role.Button, onClick = onClick)
     }
     Box(
-        Modifier.layoutId(order).heightIn(min = 48.dp)
+        Modifier.layoutId(order).heightIn(min = ControlChipHeight)
             .then(if (anchor == null) Modifier else Modifier.chatAnchor(anchor, 14.dp))
             .clip(CircleShape).then(click).semantics { contentDescription = description },
         contentAlignment = Alignment.Center

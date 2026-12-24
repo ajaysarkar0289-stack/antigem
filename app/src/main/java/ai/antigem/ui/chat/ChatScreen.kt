@@ -2427,10 +2427,7 @@ fun ChatScreen(
         }
 
         val showAgentPicker = !inputExpanded && isFreshNewChat && newChatEmpty && voiceCallItems.isEmpty() && !isReadOnlyChat
-        AgentControls(
-            picker = if (showAgentPicker) newChatAgentPicker else null,
-            allowChips = !isReadOnlyChat && !inputExpanded
-        ) {
+        AgentControls(picker = if (showAgentPicker) newChatAgentPicker else null) {
             if (isClaudeChat && !isReadOnlyChat) {
                 ai.antigem.ui.claude.ClaudeControlsStrip(
                     viewModel.claudeBackend,
@@ -2447,10 +2444,12 @@ fun ChatScreen(
             if (isCodexChat) {
                 ai.antigem.ui.codex.CodexControlsStrip(viewModel.codexBackend)
             }
-            if (ai.antigem.ui.local.isLocalChatOnScreen()) {
+            // Read the same conversation snapshot as the other agents. A separate activeAgent
+            // collector can briefly compose two control rows (or neither) during a switch.
+            if (currentConv?.agent == AgentKind.LOCAL) {
                 ai.antigem.ui.local.LocalControlsStripOnScreen()
             }
-            if (ai.antigem.ui.dsh.isDshChatOnScreen()) {
+            if (currentConv?.agent == AgentKind.DSH) {
                 ai.antigem.ui.dsh.DshControlsStripOnScreen()
             }
             // Antigravity chat: permission preset, thinking level, context window
@@ -2520,6 +2519,7 @@ fun ChatScreen(
             ))
         } else ChatInputBar(
             accessories = chatAccessories,
+            showControlChips = ai.antigem.theme.ModernUi.controlChips,
             pickerVisible = showModelSelector || showAttachmentSelector,
             restoreEditor = windowVisible && !showSettingsDialog && !showAttachFromFiles,
             agent = currentConv?.agent ?: newChatAgent,

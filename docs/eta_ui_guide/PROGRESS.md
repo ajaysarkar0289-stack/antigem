@@ -42,6 +42,14 @@
 
 ## Phase log
 
+### 2026-12-24 · New chat agent picker and steady footer
+
+Compared Mangi-11’s pinned Eta [footer](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatBody.kt#L1145-L1180) and [selectable Settings previews](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/screens/settings/AppearanceSettingsScreen.kt#L387-L435) (GPLv3). AntiGem keeps the compact picker and taller editor. The optional icon row defaults to monochrome logos, circles and selection rings. Status dots retain their meaning. The Settings examples use the compact label and the full icon row with synthetic agents and no chat callbacks.
+
+The new chat footer reserves a chip row while enabled and derives spacing directly from the same setting. New popup anchors can register without changing the editor gap. Local and DeepSeek Harness controls follow the same conversation snapshot as the other agents. Badge labels use a consistent weight to avoid wrapping changes on selection.
+
+Source only. Added a Compose case for switching while controls are unavailable. Compilation, automated tests and phone review pending. Compare both icon colors and both picker layouts, switch repeatedly with chips on and off, and check the centered greeting, draft, keyboard and long agent names in each window.
+
 ### 2026-12-24 · Settings button wrapping
 
 Compared Mangi-11’s pinned Eta [image settings actions](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/screens/imagegen/ImageGenSettingsScreen.kt#L562-L585) (GPLv3). Eta gives two buttons equal widths. AntiGem uses the wrapping layout from Android automation for Settings actions with different label lengths. Each button can use the full line before its own text wraps.
