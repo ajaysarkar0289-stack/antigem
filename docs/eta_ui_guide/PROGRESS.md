@@ -42,6 +42,10 @@
 
 ## Phase log
 
+### 2026-12-24 · Sidebar icon weight
+
+Compared Mangi-11’s pinned Eta [More button](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/app/AgentAppShell.kt#L443-L456) and [Settings gear](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPaneChrome.kt#L895-L932) (GPLv3). The solid sidebar dock now uses the chat header’s symbol painter and 24 dp icon size for both actions. The 44 dp buttons and 20 dp search close icon retain their sizes. Source only. Phone review pending.
+
 ### 2026-12-24 · Optional chat controls and independent sidebar details
 
 Compared Mangi-11’s pinned Eta [chat footer](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatBody.kt#L1154-L1175), [input glass](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/chat/AgentChatInputBar.kt#L364-L385) and [pane colors](https://github.com/Mangi-11/Eta/blob/0fbbd4b0b1a3559815bbc3f2cb830db529775e95/app/src/main/kotlin/io/github/mangi/eta/ui/components/pane/ConversationPaneChrome.kt#L154-L165) (GPLv3). AntiGem keeps the measured footer fade, taller editor and solid drawer. The optional scrolling pills adapt AntiGem’s earlier ControlChip in ClaudeUiKit.kt before 3831c7b0. They share the sliders menu’s agent options and callbacks.
