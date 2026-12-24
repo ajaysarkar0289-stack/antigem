@@ -35,6 +35,11 @@
 
 [Alpha onboarding](#2026-12-16--alpha-onboarding) and the [first-launch warning](#2026-12-17--alpha-onboarding--first-launch-warning) are separate changes. Source changes only, awaiting authorized verification.
 
+## 2026-12-24 · 8.8–8.9 · Environment variables and MCP
+
+- Compared the pinned Eta `ui/components/SettingsTextField.kt` secret field (Mangi-11/Eta, `0fbbd4b`). AntiGem uses the shared Settings cards, scope choice and switch, with a secure dialog and a blank replacement field for saved private values. The MCP picker shows names by scope and explains unavailable entries without loading their secrets.
+- Settings → Agents → Environment variables covers the phone’s Termux and Ubuntu chroot sessions. Local command editors copy ordinary values into their existing forms. Check private entries, duplicate names, Back, search, scope changes and large type on a phone. Compilation and test execution pending.
+
 ## 2026-12-22 · 8.8 · Global context variables
 
 - Compared the pinned Eta `ui/components/SettingsTextField.kt` draft and selection handling. AntiGem keeps its Material dialog and uses selection-aware fields for insertion in the title and instructions. The picker reuses the shared Settings switch and variable editor. Draft preview uses the entry formatter and expands script output only after a separate explicit action.

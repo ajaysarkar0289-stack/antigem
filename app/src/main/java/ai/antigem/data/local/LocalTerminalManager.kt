@@ -103,7 +103,9 @@ class LocalPtySession(
     /** The runtime already prepared off the main thread for this session, if any. */
     preparedForChroot: Boolean? = null,
     /** A new Termux installation must never run pkg in the previously selected Ubuntu runtime. */
-    private val forceTermux: Boolean = false
+    private val forceTermux: Boolean = false,
+    /** Only user terminals and runs opt in. Setup and the bridge process never inherit global credentials. */
+    useLaunchEnvironment: Boolean = false
 ) : TerminalSessionClient {
     private val TAG = "AntiGemTerminal"
 
@@ -194,6 +196,7 @@ class LocalPtySession(
             hookEmulatorForSsh(terminalSession)
             // connectSsh() is started by the init block at the end of the class, once every property is set
         } else {
+            val useGlobals = useLaunchEnvironment && LaunchEnvironment.hasGlobals()
             val safeCols = if (ptyCols > 0) ptyCols else if (LocalTerminalManager.lastKnownCols > 0) LocalTerminalManager.lastKnownCols else 80
             val safeRows = if (ptyRows > 0) ptyRows else if (LocalTerminalManager.lastKnownRows > 0) LocalTerminalManager.lastKnownRows else 24
 
@@ -205,7 +208,7 @@ class LocalPtySession(
                 val chrootCwd = workingDirectory.takeIf { it.startsWith("/") && !it.startsWith(termuxHome) && !it.startsWith(context.filesDir.absolutePath) }
                 val cwd = context.filesDir.absolutePath
                 val shellArgs = rawShellArgs ?: ai.antigem.data.local.chroot.ChrootManager.terminalArgs(
-                    context, chrootCwd, initialCommand, execShellAfterCommand
+                    context, chrootCwd, initialCommand, execShellAfterCommand, useGlobals = useGlobals
                 )
                 val envList = arrayOf(
                     // the app's PATH: where this phone's su is (/system/bin, /system/xbin, the root manager's folder)
@@ -307,10 +310,12 @@ class LocalPtySession(
                     arrayOf(processName)
                 }
 
+                // Resolve values in the child, off the UI thread. Keep login argv and the PTY intact.
+                val launcher = File(bin, "agy_ide_bridge")
                 terminalSession = TerminalSession(
-                    shellBinary,
+                    if (useGlobals) launcher.absolutePath else shellBinary,
                     cwd,
-                    shellArgs,
+                    if (useGlobals) arrayOf(launcher.name, "env-shell", shellBinary, *shellArgs) else shellArgs,
                     envList,
                     LocalTerminalManager.currentBufferSize,
                     this
@@ -1305,6 +1310,7 @@ object LocalTerminalManager {
             return withContext(Dispatchers.Main) {
                 val primary = LocalPtySession(
                     id = "session-1",
+                    useLaunchEnvironment = true,
                     initialTitle = "1",
                     context = context.applicationContext,
                     isSsh = false,
@@ -1557,6 +1563,7 @@ object LocalTerminalManager {
                 Log.d(TAG, "[Manager] Creating local session $nextWinIndex (forceShell=$forceShell, title=$resolvedTitle)")
                 val newSession = LocalPtySession(
                     id = "session-$nextWinIndex-${System.currentTimeMillis() % 10000}",
+                    useLaunchEnvironment = true,
                     initialTitle = resolvedTitle,
                     context = context.applicationContext,
                     isSsh = false,

@@ -83,6 +83,18 @@ OpenCode uses its own server and providers. Build and Plan are modes inside Open
 DeepSeek Harness uses dsh and its own installation, providers and permissions. It is unavailable on x86_64 builds.
 On-device runs downloaded models locally. Check the runtime and installed model first. Chat settings in the sliders menu opens generation controls. Settings opens the full On-device page. On-device lacks coding-agent tools, shell access and live account information.
 
+## Environment variables
+Open Settings → Agents → Environment variables → Add variable. Choose Global for local terminals, runs and agents or select one agent under Scope. Enter the name and value, choose whether to keep Private on and tap Save. Tap an existing name to edit or delete it. An agent’s value overrides a global variable with the same name. These settings stay on this phone.
+Private is on by default. It encrypts the saved value and hides it in Settings. A running program can read its variables and may pass them to child processes. To change a private value, enter a replacement. Leave it blank to keep it private and unchanged.
+
+## Use a saved variable in an MCP server
+Open the agent’s MCP servers page and add or edit a local command (Stdio) server. Under Environment, tap Use saved variable. Choose a name and review the line before saving. Copying from another agent asks for confirmation. Remove an existing line first to replace it.
+The picker disables private entries because MCP settings would save a plain-text copy. Public copies stay in the server configuration even if you change, delete or mark the original private. Update those copies separately. HTTP servers use their own authentication settings.
+
+## When environment changes take effect
+Running processes keep their old values. Open a new terminal, start a new run or restart the affected agent. For an MCP server, first update the copied value in its configuration and save. Restart the MCP server if it still uses the old value.
+If old values persist, finish active work first. In the chat sidebar, tap Options → Exit App. If shown, select Also stop the Ubuntu chroot so its agents stop too. Confirm Exit App and reopen AntiGem. Switching apps leaves background processes running.
+
 ## Codex cannot find OpenSSL on this phone
 If Codex runs in Termux and reports a missing `libssl.so.4` or `libcrypto.so.4`, open Settings → Agents → Codex → Account & CLI and tap Check for updates. This requests both OpenSSL and Codex even if Codex is already current. You can also run `pkg install openssl codex` in the phone's Termux terminal.
 

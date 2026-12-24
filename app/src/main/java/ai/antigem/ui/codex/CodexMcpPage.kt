@@ -1,5 +1,7 @@
 package ai.antigem.ui.codex
 
+import ai.antigem.ui.settings.McpEnvironmentPicker
+import ai.antigem.domain.model.AgentKind
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import ai.antigem.ui.settings.components.*
@@ -69,6 +71,7 @@ import ai.antigem.i18n.L
 import ai.antigem.ui.settings.McpDeviceIdWarning
 import ai.antigem.ui.settings.SettingsSection
 import ai.antigem.ui.settings.currentMcpDeviceId
+import ai.antigem.ui.settings.search.searchTarget
 import ai.antigem.ui.settings.search.searchableSetting
 
 /** A server being added or edited: remote (URL + headers) or local (a command Codex starts). */
@@ -177,7 +180,8 @@ fun CodexMcpPage(backend: CodexChatBackend, onOpenRea: () -> Unit = {}, onOpenRe
         // REA runs in the terminal's proot-distro Ubuntu; its tile picks the tool groups
         CodexMcpPreset(Modifier.searchableSetting(SettingsSection.CODEX_PAGE, L.settings.extensions.rea, page = "MCP"),
             L.settings.extensions.rea, L.codex.mcp.reverseEngineeringApkNative, Icons.Outlined.BugReport, null),
-        CodexMcpPreset(Modifier.searchableSetting(SettingsSection.CODEX_PAGE, L.codex.mcp.customServer, page = "MCP"),
+        CodexMcpPreset(Modifier.searchableSetting(SettingsSection.CODEX_PAGE, L.codex.mcp.customServer, page = "MCP")
+            .searchTarget(SettingsSection.CODEX_PAGE, L.settings.environment.pick, page = "MCP"),
             L.codex.mcp.customServer, L.codex.mcp.anyRemoteHttpOrLocalCommand, Icons.Outlined.Add, McpDraft())
     ).filterNotNull()
     // REA servers: local servers running the rea-mcp launcher (name → env)
@@ -380,6 +384,9 @@ private fun McpServerDialog(initial: McpDraft, onDismiss: () -> Unit, onSave: (M
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(d.env, { d = d.copy(env = it) }, label = { Text(L.settings.targets.environment) },
                         minLines = 2, modifier = Modifier.fillMaxWidth())
+                    McpEnvironmentPicker(AgentKind.CODEX, d.env,
+                        Modifier.searchableSetting(SettingsSection.CODEX_PAGE, L.settings.environment.pick,
+                            hint = L.settings.environment.pickHint, page = "MCP")) { d = d.copy(env = it) }
                     Text(L.codex.mcp.itRunsOnTheServerIn, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
                 }
             }
